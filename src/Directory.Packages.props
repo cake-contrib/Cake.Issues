@@ -39,7 +39,7 @@
   <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
     <GlobalPackageReference Include="coverlet.msbuild" Version="10.1.1" />
     <GlobalPackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.100" />
-    <GlobalPackageReference Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <GlobalPackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
   </ItemGroup>
 
 </Project>
