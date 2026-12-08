@@ -205,7 +205,7 @@
         "type": "Project",
         "dependencies": {
           "Cake.Issues": "[1.0.0, )",
-          "Sarif.Sdk": "[5.9.0, )"
+          "Sarif.Sdk": "[5.10.0, )"
         }
       },
       "cake.issues.testing": {
@@ -232,9 +232,9 @@
       },
       "Sarif.Sdk": {
         "type": "CentralTransitive",
-        "requested": "[5.9.0, )",
-        "resolved": "5.9.0",
-        "contentHash": "9eA7ZL6HtDzJyAhCMKw8O/v8ZnEcH2Lg9p5LUtr/6jCbJO0arGGqb9QKkKOuctgcUADe5tUcvGxuecFooc7OPA==",
+        "requested": "[5.10.0, )",
+        "resolved": "5.10.0",
+        "contentHash": "l1O/nlIOK80NbqsCb2agRVc+SOn8aKQ7qRbDQIN/y875xrfgu/z1tJDdpUb9YM/hAr5JCYRl4YEGOfmVzE9RMw==",
         "dependencies": {
           "Microsoft.Diagnostics.Tracing.EventRegister": "1.1.28",
           "Microsoft.Diagnostics.Tracing.TraceEvent": "3.1.3",
@@ -446,7 +446,7 @@
         "type": "Project",
         "dependencies": {
           "Cake.Issues": "[1.0.0, )",
-          "Sarif.Sdk": "[5.9.0, )"
+          "Sarif.Sdk": "[5.10.0, )"
         }
       },
       "cake.issues.testing": {
@@ -473,9 +473,9 @@
       },
       "Sarif.Sdk": {
         "type": "CentralTransitive",
-        "requested": "[5.9.0, )",
-        "resolved": "5.9.0",
-        "contentHash": "9eA7ZL6HtDzJyAhCMKw8O/v8ZnEcH2Lg9p5LUtr/6jCbJO0arGGqb9QKkKOuctgcUADe5tUcvGxuecFooc7OPA==",
+        "requested": "[5.10.0, )",
+        "resolved": "5.10.0",
+        "contentHash": "l1O/nlIOK80NbqsCb2agRVc+SOn8aKQ7qRbDQIN/y875xrfgu/z1tJDdpUb9YM/hAr5JCYRl4YEGOfmVzE9RMw==",
         "dependencies": {
           "Microsoft.Diagnostics.Tracing.EventRegister": "1.1.28",
           "Microsoft.Diagnostics.Tracing.TraceEvent": "3.1.3",
