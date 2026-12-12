@@ -103,11 +103,6 @@
         "resolved": "4.4.0",
         "contentHash": "gwJEfIGS7FhykvtZoscwXj/XwW+mJY6UbAZk+qtLKFUGWC95kfKXnj8VkxsZQnWBxJemM/q664rGLN5nf+OHZw=="
       },
-      "Microsoft.Bcl.Cryptography": {
-        "type": "Transitive",
-        "resolved": "10.0.2",
-        "contentHash": "LG9Yll3B5aNpxv0+D47g6LiOiKBIlodhcHdQwcYzo8VeexFLGqx5ymetmA2aBRyo9cCcWsQWrFsdbsr8LvmWDw=="
-      },
       "Microsoft.Build.Tasks.Git": {
         "type": "Transitive",
         "resolved": "10.0.404",
@@ -273,7 +268,8 @@
         "type": "Project",
         "dependencies": {
           "Cake.Common": "[7.0.0, )",
-          "Cake.Issues.BuildServer": "[1.0.0, )"
+          "Cake.Issues.BuildServer": "[1.0.0, )",
+          "Microsoft.Bcl.Cryptography": "[10.0.16, )"
         }
       },
       "cake.issues.testing": {
@@ -307,6 +303,12 @@
         "dependencies": {
           "Cake.Core": "7.0.0"
         }
+      },
+      "Microsoft.Bcl.Cryptography": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA=="
       },
       "Spectre.Console": {
         "type": "CentralTransitive",
@@ -419,11 +421,6 @@
         "type": "Transitive",
         "resolved": "4.4.0",
         "contentHash": "gwJEfIGS7FhykvtZoscwXj/XwW+mJY6UbAZk+qtLKFUGWC95kfKXnj8VkxsZQnWBxJemM/q664rGLN5nf+OHZw=="
-      },
-      "Microsoft.Bcl.Cryptography": {
-        "type": "Transitive",
-        "resolved": "10.0.2",
-        "contentHash": "LG9Yll3B5aNpxv0+D47g6LiOiKBIlodhcHdQwcYzo8VeexFLGqx5ymetmA2aBRyo9cCcWsQWrFsdbsr8LvmWDw=="
       },
       "Microsoft.Build.Tasks.Git": {
         "type": "Transitive",
@@ -576,7 +573,8 @@
         "type": "Project",
         "dependencies": {
           "Cake.Common": "[7.0.0, )",
-          "Cake.Issues.BuildServer": "[1.0.0, )"
+          "Cake.Issues.BuildServer": "[1.0.0, )",
+          "Microsoft.Bcl.Cryptography": "[10.0.16, )"
         }
       },
       "cake.issues.testing": {
@@ -610,6 +608,12 @@
         "dependencies": {
           "Cake.Core": "7.0.0"
         }
+      },
+      "Microsoft.Bcl.Cryptography": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA=="
       },
       "Spectre.Console": {
         "type": "CentralTransitive",

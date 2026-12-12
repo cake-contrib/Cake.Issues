@@ -32,10 +32,12 @@ For addin compatible with Cake Script Runners see Cake.Issues.BuildServer.AppVey
       <group targetFramework="net10.0">
         <dependency id="Cake.Common" version="7.0.0" exclude="Build,Analyzers" />
         <dependency id="Cake.Frosting.Issues.BuildServer" version="[7.0.0-beta0001,8.0)" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Bcl.Cryptography" version="10.0.16" exclude="Build,Analyzers" />
       </group>
       <group targetFramework="net11.0">
         <dependency id="Cake.Common" version="7.0.0" exclude="Build,Analyzers" />
         <dependency id="Cake.Frosting.Issues.BuildServer" version="[7.0.0-beta0001,8.0)" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Bcl.Cryptography" version="10.0.16" exclude="Build,Analyzers" />
       </group>
     </dependencies>
   </metadata>
