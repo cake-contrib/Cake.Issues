@@ -279,8 +279,10 @@
       "enabled": false
     },
     {
-      "description": "Ignore Cake runner minor and patch updates",
+      "description": "Ignore minor and patch updates for Cake runners and addin dependencies to preserve compatibility with the first release of each Cake major version",
       "matchDepNames": [
+        "Cake.Common",
+        "Cake.Core",
         "Cake.Tool",
         "Cake.Frosting"
       ],
