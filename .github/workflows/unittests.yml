@@ -19,13 +19,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # All operating system images provided by GitHub-hosted runners.
+        # arm64 runners (windows-11-arm, ubuntu-*-arm, macos-15, macos-26) are not supported, since
+        # Cake.Git used by Cake.Recipe ships LibGit2Sharp without arm64 native binaries.
         os: [
-          windows-2022, windows-2025, windows-11-arm,
-          ubuntu-22.04, ubuntu-22.04-arm,
-          ubuntu-24.04, ubuntu-24.04-arm,
-          ubuntu-26.04, ubuntu-26.04-arm,
-          macos-15, macos-15-intel,
-          macos-26, macos-26-intel]
+          windows-2022, windows-2025,
+          ubuntu-22.04, ubuntu-24.04, ubuntu-26.04,
+          macos-15-intel, macos-26-intel]
     runs-on: ${{ matrix.os }}
     steps:
       - name: Get the sources
