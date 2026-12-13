@@ -1,9 +1,9 @@
 # Installs markdownlint
 
 steps:
-  - task: NodeTool@0
+  - task: UseNode@1
     inputs:
-      versionSpec: '22.x'
-    displayName: 'Install NodeJs 22.x'
-  - script: npm install -g markdownlint-cli@0.46.0
+      version: '26.x'
+    displayName: 'Install NodeJs 26.x'
+  - script: npm install -g markdownlint-cli@0.50.0
     displayName: 'Install markdownlint'

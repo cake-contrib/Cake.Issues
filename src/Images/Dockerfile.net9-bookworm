@@ -1,4 +1,0 @@
-FROM mcr.microsoft.com/dotnet/sdk:9.0.318-bookworm-slim@sha256:20387c6674c30e46def0cc8cb557bd2a69b35afdf18c19c3694638d0a90897e4
-
-RUN wget https://aka.ms/getvsdbgsh && \
-    sh getvsdbgsh -v latest  -l /vsdbg

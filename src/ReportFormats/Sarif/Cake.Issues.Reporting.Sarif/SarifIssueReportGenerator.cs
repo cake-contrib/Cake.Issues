@@ -27,6 +27,11 @@ internal class SarifIssueReportGenerator : IssueReportFormat
     /// </summary>
     internal const string RuleUrlPropertyName = "RuleUrl";
 
+    /// <summary>
+    /// The name of the result object property bag property that holds the rule name when the ruleId is absent.
+    /// </summary>
+    internal const string RuleNamePropertyName = "RuleName";
+
     private readonly SarifIssueReportFormatSettings sarifIssueReportFormatSettings;
     private List<ReportingDescriptor> rules;
     private Dictionary<string, int> ruleIndices;
@@ -186,6 +191,8 @@ internal class SarifIssueReportGenerator : IssueReportFormat
         sarifIssue.NotNull();
         sarifIssue.Issue.NotNull();
 
+        var location = sarifIssue.Issue.Location();
+
         var result =
             new Result
             {
@@ -198,13 +205,17 @@ internal class SarifIssueReportGenerator : IssueReportFormat
                     },
                 Kind = sarifIssue.Issue.Kind(),
                 Level = sarifIssue.Issue.Level(),
-                Locations = [sarifIssue.Issue.Location()],
                 BaselineState = sarifIssue.BaselineState,
             };
 
-        if (sarifIssue.Issue.RuleUrl != null)
+        if (location != null)
         {
-            if (!string.IsNullOrEmpty(sarifIssue.Issue.RuleId))
+            result.Locations = [location];
+        }
+
+        if (!string.IsNullOrEmpty(sarifIssue.Issue.RuleId))
+        {
+            if ((sarifIssue.Issue.RuleUrl != null) || !string.IsNullOrEmpty(sarifIssue.Issue.RuleName))
             {
                 if (!this.ruleIndices.TryGetValue(sarifIssue.Issue.RuleId, out var value))
                 {
@@ -218,15 +229,26 @@ internal class SarifIssueReportGenerator : IssueReportFormat
                             HelpUri = sarifIssue.Issue.RuleUrl,
                         });
                 }
+                else
+                {
+                    var rule = this.rules[value];
+                    rule.Name ??= sarifIssue.Issue.RuleName;
+                    rule.HelpUri ??= sarifIssue.Issue.RuleUrl;
+                }
 
                 result.RuleIndex = value;
             }
-            else
+        }
+        else
+        {
+            if (sarifIssue.Issue.RuleUrl != null)
             {
-                // In the unusual case where there is a rule URL but no rule name, we put the
-                // URL in the result's property bag, because there's no rule whose metadata
-                // can hold it.
                 result.SetProperty(RuleUrlPropertyName, sarifIssue.Issue.RuleUrl);
+            }
+
+            if (!string.IsNullOrEmpty(sarifIssue.Issue.RuleName))
+            {
+                result.SetProperty(RuleNamePropertyName, sarifIssue.Issue.RuleName);
             }
         }
 
