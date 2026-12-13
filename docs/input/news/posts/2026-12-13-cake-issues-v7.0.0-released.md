@@ -1,6 +1,6 @@
 ---
 title: Cake Issues v7.0.0 Released
-date: 2026-11-15
+date: 2026-12-13
 categories:
   - Release Notes
 links:
