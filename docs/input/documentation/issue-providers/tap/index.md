@@ -1,7 +1,6 @@
 ---
 title: Test Anything Protocol issue provider
 description: Issue provider which allows you to read issues from Test Anything Protocol files.
-status: new
 ---
 
 Support for reading issues in [Test Anything Protocol (TAP)](https://testanything.org/) format
