@@ -21,7 +21,9 @@
 
 > Note: The following servers can't report individual status for different packages, runners or operating systems.
 > Click on the build to see details.
-> GitHub Actions covers macOS 15 on ARM64 and macOS 26 on Intel.
+> GitHub Actions covers all standard GitHub-hosted runner images:
+> Windows Server 2022 and 2025 (x64), Windows 11 (ARM64),
+> Ubuntu 22.04, 24.04 and 26.04 (x64 and ARM64) and macOS 15 and 26 (Intel and ARM64).
 
 | CI Server | Runner | Operating System | Develop | Master |
 |:--:|:--:|:--:|:--:|:--:|
