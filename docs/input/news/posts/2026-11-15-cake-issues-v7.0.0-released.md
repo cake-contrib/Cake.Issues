@@ -7,11 +7,14 @@ links:
   - documentation/issue-providers/sarif/index.md
   - documentation/report-formats/sarif/index.md
   - documentation/report-formats/console/index.md
+  - documentation/pull-request-systems/azure-devops/index.md
+  - documentation/build-servers/appveyor/index.md
 ---
 
 Cake Issues version 7.0.0 has been released.
 This major release brings Cake 7 support, .NET 11 targeting, SARIF improvements, and bug fixes
-across multiple addins.
+across multiple addins. It also updates the Azure DevOps integration and includes a security fix
+for the AppVeyor build server addin.
 
 <!-- more -->
 
@@ -59,6 +62,15 @@ sparse-checkout repositories as binary files not tracked by Git LFS.
 
 `Cake.Issues.DocFx` now handles log entries without location information correctly, which
 previously could result in SARIF reports which failed to upload to GitHub code scanning.
+
+## Azure DevOps integration
+
+`Cake.Issues.PullRequests.AzureDevOps` now uses Cake.AzureDevOps 7.
+
+## Security update
+
+`Cake.Issues.BuildServer.AppVeyor` now uses a patched version of `Microsoft.Bcl.Cryptography`,
+addressing [CVE-2026-128145](https://github.com/advisories/GHSA-jhxf-6qff-p2jg).
 
 ## Improved documentation
 
