@@ -38,4 +38,6 @@ jobs:
             11.x
       # Ubuntu 24.04 does not have Mono installed, which is Required for Cake.Recipe
       - name: Install Mono
-        run: sudo apt-get install mono-complete
+        uses: ./.github/actions/install-apt-packages
+        with:
+          packages: mono-complete

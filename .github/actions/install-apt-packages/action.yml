@@ -1,0 +1,55 @@
+name: 'InstallAptPackagesAction'
+description: 'Install packages from the Ubuntu archive'
+inputs:
+  packages:
+    description: 'Space separated list of packages to install'
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - name: Install packages
+      env:
+        APT_PACKAGES: ${{ inputs.packages }}
+      run: |
+        set -euo pipefail
+
+        read -ra packages <<< "$APT_PACKAGES"
+        if [ "${#packages[@]}" -eq 0 ]; then
+          echo "::error::No packages to install specified."
+          exit 1
+        fi
+
+        # Hosted runners have third-party repositories configured (e.g. packages.microsoft.com),
+        # which are not needed for the packages installed here, but can make `apt-get update` fail.
+        # Therefore only Ubuntu archive sources are used.
+        source_parts="$(mktemp -d)"
+        for file in /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+          if [ -f "$file" ] && grep -Eq '^[^#]*(archive|security|ports)\.ubuntu\.com' "$file"; then
+            cp "$file" "$source_parts/"
+          fi
+        done
+        if ! grep -Eqs '^[^#]*(archive|security|ports)\.ubuntu\.com' /etc/apt/sources.list "$source_parts"/*; then
+          echo "::error::No Ubuntu archive package sources found."
+          exit 1
+        fi
+
+        apt_options=(
+          -o "Dir::Etc::SourceParts=$source_parts"
+          -o APT::Get::List-Cleanup=0
+          -o Acquire::Retries=3
+        )
+
+        for attempt in 1 2 3; do
+          if sudo apt-get "${apt_options[@]}" update; then
+            break
+          fi
+          if [ "$attempt" -eq 3 ]; then
+            echo "::error::Updating package lists failed after $attempt attempts."
+            exit 1
+          fi
+          echo "::warning::Updating package lists failed (attempt $attempt). Retrying..."
+          sleep $((attempt * 15))
+        done
+
+        sudo apt-get "${apt_options[@]}" install -y "${packages[@]}"
+      shell: bash

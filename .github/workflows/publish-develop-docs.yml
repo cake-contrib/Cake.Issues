@@ -35,9 +35,9 @@ jobs:
         run: pip install -r requirements.txt
         working-directory: ./docs
       - name: Install Required Libraries
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y pngquant
+        uses: ./.github/actions/install-apt-packages
+        with:
+          packages: pngquant
       - name: Configure Git
         run: |
           git config --global user.name "Build Server"
