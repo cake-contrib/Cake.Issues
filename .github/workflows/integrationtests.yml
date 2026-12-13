@@ -27,9 +27,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [
-          windows-2022, windows-2025, 
-          ubuntu-22.04, ubuntu-24.04,
-          macos-15, macos-26-intel]
+          windows-2022, windows-2025, windows-11-arm,
+          ubuntu-22.04, ubuntu-22.04-arm,
+          ubuntu-24.04, ubuntu-24.04-arm,
+          ubuntu-26.04, ubuntu-26.04-arm,
+          macos-15, macos-15-intel,
+          macos-26, macos-26-intel]
         dotnet: [10.x, 11.x]
     runs-on: ${{ matrix.os }}
     steps:
@@ -54,9 +57,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [
-          windows-2022, windows-2025, 
-          ubuntu-22.04, ubuntu-24.04,
-          macos-15, macos-26-intel]
+          windows-2022, windows-2025, windows-11-arm,
+          ubuntu-22.04, ubuntu-22.04-arm,
+          ubuntu-24.04, ubuntu-24.04-arm,
+          ubuntu-26.04, ubuntu-26.04-arm,
+          macos-15, macos-15-intel,
+          macos-26, macos-26-intel]
         dotnet: [10.x, 11.x]
     runs-on: ${{ matrix.os }}
     steps:
@@ -81,9 +87,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [
-          windows-2022, windows-2025, 
-          ubuntu-22.04, ubuntu-24.04,
-          macos-15, macos-26-intel]
+          windows-2022, windows-2025, windows-11-arm,
+          ubuntu-22.04, ubuntu-22.04-arm,
+          ubuntu-24.04, ubuntu-24.04-arm,
+          ubuntu-26.04, ubuntu-26.04-arm,
+          macos-15, macos-15-intel,
+          macos-26, macos-26-intel]
         dotnet: [10.x, 11.x]
     runs-on: ${{ matrix.os }}
     steps:
@@ -106,9 +115,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [
-          windows-2022, windows-2025,
-          ubuntu-22.04, ubuntu-24.04,
-          macos-15, macos-26-intel]
+          windows-2022, windows-2025, windows-11-arm,
+          ubuntu-22.04, ubuntu-22.04-arm,
+          ubuntu-24.04, ubuntu-24.04-arm,
+          ubuntu-26.04, ubuntu-26.04-arm,
+          macos-15, macos-15-intel,
+          macos-26, macos-26-intel]
         dotnet: [10.x, 11.x]
     runs-on: ${{ matrix.os }}
     steps:
@@ -131,9 +143,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [
-          windows-2022, windows-2025,
-          ubuntu-22.04, ubuntu-24.04,
-          macos-15, macos-26-intel]
+          windows-2022, windows-2025, windows-11-arm,
+          ubuntu-22.04, ubuntu-22.04-arm,
+          ubuntu-24.04, ubuntu-24.04-arm,
+          ubuntu-26.04, ubuntu-26.04-arm,
+          macos-15, macos-15-intel,
+          macos-26, macos-26-intel]
         dotnet: [10.x, 11.x]
     runs-on: ${{ matrix.os }}
     steps:
@@ -156,9 +171,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [
-          windows-2022, windows-2025,
-          ubuntu-22.04, ubuntu-24.04,
-          macos-15, macos-26-intel]
+          windows-2022, windows-2025, windows-11-arm,
+          ubuntu-22.04, ubuntu-22.04-arm,
+          ubuntu-24.04, ubuntu-24.04-arm,
+          ubuntu-26.04, ubuntu-26.04-arm,
+          macos-15, macos-15-intel,
+          macos-26, macos-26-intel]
         dotnet: [10.x, 11.x]
     runs-on: ${{ matrix.os }}
     steps:
@@ -181,9 +199,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [
-          windows-2022, windows-2025,
-          ubuntu-22.04, ubuntu-24.04,
-          macos-15, macos-26-intel]
+          windows-2022, windows-2025, windows-11-arm,
+          ubuntu-22.04, ubuntu-22.04-arm,
+          ubuntu-24.04, ubuntu-24.04-arm,
+          ubuntu-26.04, ubuntu-26.04-arm,
+          macos-15, macos-15-intel,
+          macos-26, macos-26-intel]
         dotnet: [10.x, 11.x]
     runs-on: ${{ matrix.os }}
     steps:
@@ -206,9 +227,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [
-          windows-2022, windows-2025,
-          ubuntu-22.04, ubuntu-24.04,
-          macos-15, macos-26-intel]
+          windows-2022, windows-2025, windows-11-arm,
+          ubuntu-22.04, ubuntu-22.04-arm,
+          ubuntu-24.04, ubuntu-24.04-arm,
+          ubuntu-26.04, ubuntu-26.04-arm,
+          macos-15, macos-15-intel,
+          macos-26, macos-26-intel]
         dotnet: [10.x, 11.x]
     runs-on: ${{ matrix.os }}
     steps:
@@ -231,9 +255,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [
-          windows-2022, windows-2025,
-          ubuntu-22.04, ubuntu-24.04,
-          macos-15, macos-26-intel]
+          windows-2022, windows-2025, windows-11-arm,
+          ubuntu-22.04, ubuntu-22.04-arm,
+          ubuntu-24.04, ubuntu-24.04-arm,
+          ubuntu-26.04, ubuntu-26.04-arm,
+          macos-15, macos-15-intel,
+          macos-26, macos-26-intel]
         dotnet: [10.x, 11.x]
     runs-on: ${{ matrix.os }}
     steps:
@@ -256,9 +283,12 @@ jobs:
       fail-fast: false
       matrix:
         os: [
-          windows-2022, windows-2025,
-          ubuntu-22.04, ubuntu-24.04,
-          macos-15, macos-26-intel]
+          windows-2022, windows-2025, windows-11-arm,
+          ubuntu-22.04, ubuntu-22.04-arm,
+          ubuntu-24.04, ubuntu-24.04-arm,
+          ubuntu-26.04, ubuntu-26.04-arm,
+          macos-15, macos-15-intel,
+          macos-26, macos-26-intel]
         dotnet: [10.x, 11.x]
     runs-on: ${{ matrix.os }}
     steps:
