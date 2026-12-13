@@ -5,6 +5,8 @@
 
   <ItemGroup>
     <PackageReference Include="Cake.Common" />
+    <!-- Override Cake.Common's transitive dependency for GHSA-jhxf-6qff-p2jg. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
   </ItemGroup>
 
   <ItemGroup>
