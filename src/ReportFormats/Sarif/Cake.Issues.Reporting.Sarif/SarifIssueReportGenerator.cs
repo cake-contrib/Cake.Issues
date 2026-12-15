@@ -107,12 +107,13 @@ internal class SarifIssueReportGenerator : IssueReportFormat
 
         var assembly = Assembly.GetAssembly(typeof(SarifIssueReportGenerator));
         var versionInfo = FileVersionInfo.GetVersionInfo(assembly.Location);
-        var log = new SarifLog();
+        var log = new SarifLog
+        {
+            Runs = [],
+        };
 
         if (sarifIssues.Count > 0)
         {
-            log.Runs = [];
-
             foreach (var issueGroup in from sarifIssue in sarifIssues group sarifIssue by new { sarifIssue.Issue.ProviderType, sarifIssue.Issue.Run })
             {
                 this.rules = [];

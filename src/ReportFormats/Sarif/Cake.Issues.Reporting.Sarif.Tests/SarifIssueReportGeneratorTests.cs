@@ -82,7 +82,6 @@ public sealed class SarifIssueReportGeneratorTests
 
             // There are two runs because there are two issue providers.
             sarifLog.Runs.Count.ShouldBe(2);
-
             var run = sarifLog.Runs[0];
             run.Tool.Driver.Name.ShouldBe("ProviderType Foo");
 
@@ -151,6 +150,20 @@ public sealed class SarifIssueReportGeneratorTests
 
             run.OriginalUriBaseIds.Count.ShouldBe(1);
             run.OriginalUriBaseIds[SarifIssueReportGenerator.RepoRootUriBaseId].Uri.LocalPath.ShouldBe(SarifIssueReportFixture.RepositoryRootPath);
+        }
+
+        [Fact]
+        public void Should_Generate_Empty_Runs_If_No_Issues()
+        {
+            // Given
+            var fixture = new SarifIssueReportFixture();
+
+            // When
+            var logContents = fixture.CreateReport([]);
+
+            // Then
+            var runs = JObject.Parse(logContents)["runs"].ShouldBeOfType<JArray>();
+            runs.ShouldBeEmpty();
         }
 
         [Fact]
