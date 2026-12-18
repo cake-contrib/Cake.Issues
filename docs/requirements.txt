@@ -1,4 +1,4 @@
 mike @ git+https://github.com/squidfunk/mike.git@2d4ad799442f4592db8ad53b179bfb33db8c69ac
 pandas==3.1.2
 tabulate==0.10.0
-zensical==0.1.6
+zensical==0.1.7
