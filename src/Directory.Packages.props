@@ -33,7 +33,7 @@
 
   <!-- Analyzers addin projects -->
   <ItemGroup Condition="!$(MSBuildProjectName.EndsWith('.Tests'))">
-    <GlobalPackageReference Include="NewStyleCop.Analyzers" Version="1.2.1" />
+    <GlobalPackageReference Include="StyleCop.Analyzers" Version="1.3.180" />
   </ItemGroup>
 
   <!-- Runners for test projects -->
