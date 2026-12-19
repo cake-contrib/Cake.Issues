@@ -7,7 +7,7 @@
     <PackageReference Include="NSubstitute" />
     <PackageReference Include="Spectre.Console" />
     <PackageReference Include="Spectre.Console.Testing" />
-    <PackageReference Include="Verify.Xunit" />
+    <PackageReference Include="Verify.XunitV3" />
   </ItemGroup>
 
   <ItemGroup>

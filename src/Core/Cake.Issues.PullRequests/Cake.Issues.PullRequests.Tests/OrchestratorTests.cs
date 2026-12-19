@@ -1,6 +1,5 @@
 namespace Cake.Issues.PullRequests.Tests;
 
-using System.Runtime.InteropServices;
 using Cake.Core.IO;
 
 public sealed class OrchestratorTests
@@ -2209,11 +2208,11 @@ public sealed class OrchestratorTests
 
     public sealed class TheRunMethodWithFilteringByModifiedFilesCapability
     {
-        [SkippableFact]
+        [Fact]
         public void Should_Ignore_Issues_If_File_Is_Not_Modified()
         {
             // Uses Windows specific path separator.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var issue1 =
@@ -2260,11 +2259,11 @@ public sealed class OrchestratorTests
             fixture.Log.Entries.ShouldContain(x => x.Message.StartsWith("Posting 1 issue(s):"));
         }
 
-        [SkippableFact]
+        [Fact]
         public void Should_Log_Message_If_All_Issues_Are_Filtered()
         {
             // Uses Windows specific path separator.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture =

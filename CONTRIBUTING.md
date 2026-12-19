@@ -42,6 +42,12 @@ On OSX/Linux run:
 .\build.sh
 ```
 
+### Running unit tests
+
+The unit tests use xUnit.net v3. Run them from the repository root with
+`.\build.ps1 --target=Test` on Windows or `./build.sh --target=Test` on Linux
+and macOS.
+
 ### Start website
 
 On Windows PowerShell run:

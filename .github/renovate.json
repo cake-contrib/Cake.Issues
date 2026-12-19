@@ -343,9 +343,8 @@
         "NSubstitute",
         "Shouldly",
         "Spectre.Console.Testing",
-        "Verify.Xunit",
-        "xunit",
-        "Xunit.SkippableFact",
+        "Verify.XunitV3",
+        "xunit.v3",
         "xunit.runner.visualstudio"
       ],
       "automerge": true,

@@ -1,6 +1,5 @@
 ﻿namespace Cake.Issues.InspectCode.Tests;
 
-using System.Runtime.InteropServices;
 
 public sealed class InspectCodeIssuesProviderTests
 {
@@ -32,11 +31,11 @@ public sealed class InspectCodeIssuesProviderTests
 
     public sealed class TheReadIssuesMethod
     {
-        [SkippableFact]
+        [Fact]
         public void Should_Read_Issue_Correct()
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture = new InspectCodeIssuesProviderFixture("inspectcode.xml");
@@ -90,11 +89,11 @@ public sealed class InspectCodeIssuesProviderTests
                     .Create());
         }
 
-        [SkippableFact]
+        [Fact]
         public void Should_Read_Rule_Url()
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture = new InspectCodeIssuesProviderFixture("WithWikiUrl.xml");

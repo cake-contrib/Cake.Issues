@@ -1,6 +1,5 @@
 ﻿namespace Cake.Issues.DocFx.Tests;
 
-using System.Runtime.InteropServices;
 
 public sealed class DocFxProviderTests
 {
@@ -34,7 +33,7 @@ public sealed class DocFxProviderTests
 
     public sealed class TheReadIssuesMethod
     {
-        [SkippableTheory]
+        [Theory]
         [InlineData(@"c:\Source\Cake.Issues\docs", "docs/")]
         [InlineData("docs", "docs/")]
         [InlineData(@"c:\Source\Cake.Issues\src\docs", "src/docs/")]
@@ -44,7 +43,7 @@ public sealed class DocFxProviderTests
         public void Should_Read_Issue_Correct(string docRootPath, string docRelativePath)
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture = new DocFxProviderFixture("docfx.json", docRootPath);
@@ -65,11 +64,11 @@ public sealed class DocFxProviderTests
                     .WithPriority(IssuePriority.Warning));
         }
 
-        [SkippableFact]
+        [Fact]
         public void Should_Read_Line_Correct()
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture = new DocFxProviderFixture("entry-with-line.json", "./");
@@ -90,11 +89,11 @@ public sealed class DocFxProviderTests
                     .WithPriority(IssuePriority.Warning));
         }
 
-        [SkippableFact]
+        [Fact]
         public void Should_Read_Line_Zero_Correct()
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture = new DocFxProviderFixture("entry-with-line-0.json", "./");
@@ -115,11 +114,11 @@ public sealed class DocFxProviderTests
                     .WithPriority(IssuePriority.Warning));
         }
 
-        [SkippableFact]
+        [Fact]
         public void Should_Read_Suggestions_Correct()
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture = new DocFxProviderFixture("entry-of-level-suggestion.json", "./");

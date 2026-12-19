@@ -4,7 +4,6 @@ using System.Text.RegularExpressions;
 using Cake.Core.Diagnostics;
 using Spectre.Console;
 using Spectre.Console.Testing;
-using Xunit.Abstractions;
 
 public sealed partial class ConsoleIssueReportGeneratorTests
 {
