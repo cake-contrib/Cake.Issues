@@ -248,5 +248,8 @@ dotnet_diagnostic.CA5122.severity = none
 # StyleCop.Analyzers
 ################################################################################
 
+# Keep the existing conditional expression layouts and override parameter names.
+dotnet_diagnostic.SA1143.severity = none
+dotnet_diagnostic.SA1315.severity = none
 dotnet_diagnostic.SA1518.severity = none
 dotnet_diagnostic.SA1633.severity = none
