@@ -1,6 +1,5 @@
 ﻿namespace Cake.Issues.PullRequests.Tests;
 
-using System.Runtime.InteropServices;
 
 public sealed class IssueFiltererTests
 {
@@ -123,11 +122,11 @@ public sealed class IssueFiltererTests
 
         public sealed class TheFilterIssuesByPathMethod
         {
-            [SkippableFact]
+            [Fact]
             public void Should_Throw_If_Modified_Files_Contain_Absolute_Path()
             {
                 // Uses Windows specific path separator.
-                Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+                Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
                 // Given
                 var fixture =
@@ -157,11 +156,11 @@ public sealed class IssueFiltererTests
                     "  c:/FakeIssueProvider.cs");
             }
 
-            [SkippableFact]
+            [Fact]
             public void Should_Filter_Issues_If_File_Is_Not_Modified()
             {
                 // Uses Windows specific path separator.
-                Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+                Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
                 // Given
                 var fixture =

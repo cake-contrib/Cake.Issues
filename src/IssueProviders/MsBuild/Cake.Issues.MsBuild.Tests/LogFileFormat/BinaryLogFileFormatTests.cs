@@ -1,6 +1,5 @@
 ﻿namespace Cake.Issues.MsBuild.Tests.LogFileFormat;
 
-using System.Runtime.InteropServices;
 using Cake.Core.Diagnostics;
 using Cake.Issues.MsBuild.LogFileFormat;
 
@@ -24,11 +23,11 @@ public sealed class BinaryLogFileFormatTests
 
     public sealed class TheReadIssuesMethod
     {
-        [SkippableFact]
+        [Fact]
         public void Should_Read_Full_Log_Correct()
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture = new MsBuildIssuesProviderFixture<BinaryLogFileFormat>("FullLog.binlog")
@@ -231,11 +230,11 @@ public sealed class BinaryLogFileFormatTests
                     .WithPriority(IssuePriority.Warning));
         }
 
-        [SkippableFact]
+        [Fact]
         public void Should_Read_Warning_Without_ProjectFile_Correct()
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture = new MsBuildIssuesProviderFixture<BinaryLogFileFormat>("NoProjectFile.binlog")

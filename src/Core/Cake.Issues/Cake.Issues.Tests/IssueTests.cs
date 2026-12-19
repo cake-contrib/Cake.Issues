@@ -1,6 +1,5 @@
 ﻿namespace Cake.Issues.Tests;
 
-using System.Runtime.InteropServices;
 
 public sealed class IssueTests
 {
@@ -366,12 +365,12 @@ public sealed class IssueTests
                 result.IsArgumentOutOfRangeException("projectFileRelativePath");
             }
 
-            [SkippableTheory]
+            [Theory]
             [InlineData(@"c:\src\foo.cs")]
             public void Should_Throw_If_File_Path_Is_Absolute_Windows_Path(string projectPath)
             {
                 // Uses Windows specific paths.
-                Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+                Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
                 // Given
                 const string identifier = "identifier";
@@ -1025,12 +1024,12 @@ public sealed class IssueTests
                 result.IsArgumentOutOfRangeException("affectedFileRelativePath");
             }
 
-            [SkippableTheory]
+            [Theory]
             [InlineData(@"c:\src\foo.cs")]
             public void Should_Throw_If_File_Path_Is_Absolute_Windows_Path(string filePath)
             {
                 // Uses Windows specific paths.
-                Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+                Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
                 // Given
                 const string identifier = "identifier";
