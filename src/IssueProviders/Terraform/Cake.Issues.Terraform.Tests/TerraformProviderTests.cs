@@ -1,6 +1,5 @@
 ﻿namespace Cake.Issues.Terraform.Tests;
 
-using System.Runtime.InteropServices;
 
 public sealed class TerraformProviderTests
 {
@@ -35,11 +34,11 @@ public sealed class TerraformProviderTests
     // Test cases based on https://github.com/hashicorp/terraform-json/blob/master/validate_test.go
     public sealed class TheReadIssuesMethod
     {
-        [SkippableFact]
+        [Fact]
         public void Should_Read_Basic_Issues_Correct()
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture = new TerraformProviderFixture("basic.json", "./");
@@ -67,11 +66,11 @@ public sealed class TerraformProviderTests
                     .WithPriority(IssuePriority.Error));
         }
 
-        [SkippableFact]
+        [Fact]
         public void Should_Read_Error_Correct()
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture = new TerraformProviderFixture("error.json", "./");
@@ -91,11 +90,11 @@ public sealed class TerraformProviderTests
                     .WithPriority(IssuePriority.Error));
         }
 
-        [SkippableFact]
+        [Fact]
         public void Should_Read_Warning_Across_Multiple_Lines_Correct()
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture = new TerraformProviderFixture("warning-across-multiple-lines.json", "./");

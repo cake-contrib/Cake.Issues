@@ -41,12 +41,12 @@
     <When Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
       <PropertyGroup>
         <ImplicitUsings>enable</ImplicitUsings>
+        <OutputType>Exe</OutputType>
       </PropertyGroup>
       
       <ItemGroup>
         <PackageReference Include="Microsoft.NET.Test.Sdk" />
-        <PackageReference Include="xunit" />
-        <PackageReference Include="Xunit.SkippableFact" />
+        <PackageReference Include="xunit.v3" />
         <PackageReference Include="Shouldly" />
       </ItemGroup>
 

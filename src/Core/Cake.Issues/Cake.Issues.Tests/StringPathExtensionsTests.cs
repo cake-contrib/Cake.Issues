@@ -1,6 +1,5 @@
 ﻿namespace Cake.Issues.Tests;
 
-using System.Runtime.InteropServices;
 
 public sealed class StringPathExtensionsTests
 {
@@ -245,14 +244,14 @@ public sealed class StringPathExtensionsTests
             result.IsArgumentException("path");
         }
 
-        [SkippableTheory]
+        [Theory]
         [InlineData(@"c:\foo")]
         [InlineData(@"c:\foo\")]
         [InlineData(@"c:\foo\bar")]
         public void Should_Return_True_If_Full_Path(string path)
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given / When
             var result = path.IsFullPath();
@@ -432,14 +431,14 @@ public sealed class StringPathExtensionsTests
             result.ShouldBe(expectedResult);
         }
 
-        [SkippableTheory]
+        [Theory]
         [InlineData(@"c:\foo\..\bar\baz", @"c:\foo", false)]
         [InlineData(@"c:\foo\..\bar\baz", @"c:\bar", true)]
         [InlineData(@"c:\foo\..\bar\baz", @"c:\barr", false)]
         public void Should_Work_With_DotDot(string path, string baseDir, bool expectedResult)
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given / When
             var result = path.IsSubpathOf(baseDir);
