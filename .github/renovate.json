@@ -348,6 +348,16 @@
       "allowedVersions": "<23.2.0"
     },
     {
+      "description": "Keep Microsoft.Bcl.Cryptography security updates on 10.x while the AppVeyor addin targets .NET 10; remove the dependency and this rule when the addin targets only .NET 11 or later",
+      "matchDatasources": [
+        "nuget"
+      ],
+      "matchPackageNames": [
+        "Microsoft.Bcl.Cryptography"
+      ],
+      "allowedVersions": "/^10\\./"
+    },
+    {
       "description": "Automatically merge test library updates after pipelines succeed",
       "matchPackageNames": [
         "Cake.Testing",
