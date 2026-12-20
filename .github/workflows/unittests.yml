@@ -21,7 +21,7 @@ jobs:
       matrix:
         # All operating system images provided by GitHub-hosted runners.
         # arm64 runners (windows-11-arm, ubuntu-*-arm, macos-15, macos-26) are not supported, since
-        # Cake.Git used by Cake.Recipe ships LibGit2Sharp without arm64 native binaries.
+        # the pinned GitVersion tool ships LibGit2Sharp without arm64 native binaries.
         os: [
           windows-2022, windows-2025,
           ubuntu-22.04, ubuntu-24.04, ubuntu-26.04,
@@ -35,26 +35,16 @@ jobs:
           fetch-tags: true
       - name: Create local branch for GitVersion
         if: github.event_name == 'pull_request'
-        run: git checkout -b ${{ github.head_ref }}
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: git checkout -b "$HEAD_REF"
+        shell: bash
       - name: Install .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          # .NET 5 required for GitVersion
-          # .NET 7 required for Cake.Recipe
-          dotnet-version: | 
-            5.x
-            7.x
+          dotnet-version: |
             10.x
             11.x
-      # Mono is required for Cake.Recipe on Linux, but only some Ubuntu images have it preinstalled.
-      # macOS is excluded in recipe.cake, which disables the target framework path override there.
-      - name: Install Mono
-        if: ${{ runner.os == 'Linux' }}
-        run: |
-          if ! command -v mono > /dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y mono-complete
-          fi
       - name: Test
         run: ./build.sh --target=Test
         shell: bash

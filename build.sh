@@ -1,11 +1,11 @@
 #!/bin/bash
-SCRIPT_NAME="recipe.cake"
+set -e
+cd "$(dirname "$0")"
 
-echo "Restoring .NET Core tools"
 dotnet tool restore
 
-echo "Bootstrapping Cake"
-dotnet cake $SCRIPT_NAME --bootstrap
-
-echo "Running Build"
-dotnet cake $SCRIPT_NAME "$@"
+locked_mode=false
+if [[ -n "${CI:-}${TF_BUILD:-}${APPVEYOR:-}" ]]; then
+    locked_mode=true
+fi
+exec dotnet run --project build/Build.csproj "-p:RestoreLockedMode=$locked_mode" -- "$@"

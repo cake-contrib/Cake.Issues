@@ -228,18 +228,9 @@
       "enabled": false
     },
     {
-      "description": "Keep AppVeyor tool runtimes on their required .NET major versions",
-      "matchDepNames": [
-        "dotnet-sdk-5"
-      ],
-      "allowedVersions": "<6.0.0"
-    },
-    {
-      "description": "Keep the AppVeyor Cake.Recipe runtime on its configured .NET major version",
-      "matchDepNames": [
-        "dotnet-sdk-7"
-      ],
-      "allowedVersions": ">=7.0.0 <8.0.0"
+      "description": "Keep the legacy GitVersion package version format until it can be migrated deliberately",
+      "matchPackageNames": ["GitVersion.Tool"],
+      "allowedVersions": "5.10.0"
     },
     {
       "description": "Keep the AppVeyor .NET 8 runtime on its configured major version",

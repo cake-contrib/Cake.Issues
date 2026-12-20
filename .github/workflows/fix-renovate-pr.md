@@ -30,11 +30,7 @@ checkout:
   fetch-depth: 0
 runtimes:
   dotnet:
-    # .NET 5 is required by GitVersion during package creation.
-    # .NET 7 is required by Cake.Recipe.
     version: |
-      5.x
-      7.x
       10.x
       11.x
 network:
@@ -54,10 +50,6 @@ tools:
   github:
     toolsets: [default, actions]
 steps:
-  - name: Install Mono
-    run: |
-      sudo apt-get update
-      sudo apt-get install -y mono-complete
   - name: Collect failing CI logs
     env:
       GH_TOKEN: ${{ github.token }}
@@ -185,13 +177,10 @@ in the associated Renovate pull request and, if so, to fix it.
    test to make it pass.
 6. Validate the change. The repository is checked out in detached HEAD state on
    the failing commit, and GitVersion requires a branch, so create a local
-   branch named after the head branch from `context.json` first. This runner is
-   Linux; the workflow installs Mono before the sandbox starts because
-   Cake.Recipe requires it. Verify that Mono is available before validation:
+   branch named after the head branch from `context.json` first:
 
    ```bash
    git checkout -b <head-branch>
-   mono --version
    ./build.sh --target=DotNet-Build
    ./build.sh --target=Test
    ```

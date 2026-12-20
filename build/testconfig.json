@@ -1,0 +1,11 @@
+{
+  "platformOptions": {
+    "Coverlet": {
+      "format": "opencover",
+      "useSourceLink": true,
+      "exclude": "[xunit.*]*,[Cake.Core]*,[Cake.Testing]*,[*.Tests]*,[Shouldly]*,[DiffEngine]*,[EmptyFiles]*",
+      "excludeByAttribute": "*.ExcludeFromCodeCoverage*",
+      "excludeByFile": "*/*Designer.cs,*/*.g.cs,*/*.g.i.cs"
+    }
+  }
+}

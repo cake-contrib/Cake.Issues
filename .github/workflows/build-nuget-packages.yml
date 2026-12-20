@@ -15,15 +15,13 @@ jobs:
           fetch-tags: true
       - name: Create local branch for GitVersion
         if: github.event_name == 'pull_request'
-        run: git checkout -b ${{ github.head_ref }}
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: git checkout -b "$HEAD_REF"
       - name: Install .NET
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         with:
-          # .NET 5 required for GitVersion
-          # .NET 7 required for Cake.Recipe
           dotnet-version: |
-            5.x
-            7.x
             10.x
             11.x
       - name: Build

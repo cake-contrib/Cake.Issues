@@ -5,9 +5,9 @@ description: Instructions how to build individual Cake Issues addins.
 
 Ensure the following prerequisites are fulfilled:
 
-* Latest .NET version installed
+* .NET 10 and .NET 11 SDKs installed (see `src/global.json` for the build SDK)
 
-To build the addins and run unit tests [Cake] is used:
+The build scripts run the [Cake Frosting] project in `build/`:
 
 <!-- markdownlint-disable MD046 -->
 === ":material-microsoft-windows: Windows"
@@ -33,8 +33,11 @@ To run only part of the build a task can be passed using the `--target=<TASK>` s
 
 | Task                    | Description                                                                                                                          |
 |-------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| `DotNetCore-Build`      | Builds all addins                                                                                                                    |
+| `DotNet-Build`          | Builds all addins                                                                                                                    |
 | `Create-NuGet-Packages` | Builds and creates NuGet packages for all addins. The NuGet packages are available in the `BuildArtifacts\Packages\NuGet` directory. |
 | `Test`                  | Builds all addins and runs unit tests. Coverage report is available in the `BuildArtifacts\TestCoverage` directory.                  |
 
-[Cake]: https://cakebuild.net/
+Without a target, the build also checks the MSBuild binary log with Cake Issues.
+The `CI` target adds publishing tasks that only run on the appropriate CI build.
+
+[Cake Frosting]: https://cakebuild.net/docs/running-builds/runners/cake-frosting

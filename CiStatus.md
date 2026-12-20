@@ -2,6 +2,9 @@
 
 ## Full builds
 
+The full build and unit test jobs run the same Cake Frosting build on .NET 11
+and test both supported frameworks (.NET 10 and .NET 11).
+
 | CI Server | Operating System | Develop | Master |
 |:--:|:--:|:--:|:--:|
 |AppVeyor|Windows Server 2019|[![Build status](https://ci.appveyor.com/api/projects/status/sde2oe3lu4kpmw0r/branch/develop?svg=true)](https://ci.appveyor.com/project/cakecontrib/cake-issues/branch/develop)|[![Build status](https://ci.appveyor.com/api/projects/status/sde2oe3lu4kpmw0r/branch/master?svg=true)](https://ci.appveyor.com/project/cakecontrib/cake-issues/branch/master)|
