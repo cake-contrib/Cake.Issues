@@ -215,6 +215,19 @@
       "enabled": false
     },
     {
+      "description": "Prevent major updates to Microsoft.CodeAnalysis.NetAnalyzers in TFM-specific integration-test projects",
+      "matchFileNames": [
+        "/^tests\\/.*\\/net\\d+\\.0\\/.*\\.csproj$/"
+      ],
+      "matchPackageNames": [
+        "Microsoft.CodeAnalysis.NetAnalyzers"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
       "description": "Keep AppVeyor tool runtimes on their required .NET major versions",
       "matchDepNames": [
         "dotnet-sdk-5"
