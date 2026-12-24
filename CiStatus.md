@@ -15,13 +15,15 @@
 |Azure Pipelines|Windows Server 2022|[![Build Status](https://dev.azure.com/cake-contrib/Cake.Issues/_apis/build/status%2Fcake-contrib.Cake.Issues?branchName=develop&stageName=Unit%20Tests&jobName=Unit%20Tests&configuration=Unit%20Tests%20Windows)](https://dev.azure.com/cake-contrib/Cake.Issues/_build/latest?definitionId=2&branchName=develop)|[![Build Status](https://dev.azure.com/cake-contrib/Cake.Issues/_apis/build/status%2Fcake-contrib.Cake.Issues?branchName=master&stageName=Unit%20Tests&jobName=Unit%20Tests&configuration=Unit%20Tests%20Windows)](https://dev.azure.com/cake-contrib/Cake.Issues/_build/latest?definitionId=2&branchName=master)|
 |Azure Pipelines|Ubuntu 24.04|[![Build Status](https://dev.azure.com/cake-contrib/Cake.Issues/_apis/build/status%2Fcake-contrib.Cake.Issues?branchName=develop&stageName=Unit%20Tests&jobName=Unit%20Tests&configuration=Unit%20Tests%20Ubuntu)](https://dev.azure.com/cake-contrib/Cake.Issues/_build/latest?definitionId=2&branchName=develop)|[![Build Status](https://dev.azure.com/cake-contrib/Cake.Issues/_apis/build/status%2Fcake-contrib.Cake.Issues?branchName=master&stageName=Unit%20Tests&jobName=Unit%20Tests&configuration=Unit%20Tests%20Ubuntu)](https://dev.azure.com/cake-contrib/Cake.Issues/_build/latest?definitionId=2&branchName=master)|
 |Azure Pipelines|macOS 15|[![Build Status](https://dev.azure.com/cake-contrib/Cake.Issues/_apis/build/status%2Fcake-contrib.Cake.Issues?branchName=develop&stageName=Unit%20Tests&jobName=Unit%20Tests&configuration=Unit%20Tests%20macOS)](https://dev.azure.com/cake-contrib/Cake.Issues/_build/latest?definitionId=2&branchName=develop)|[![Build Status](https://dev.azure.com/cake-contrib/Cake.Issues/_apis/build/status%2Fcake-contrib.Cake.Issues?branchName=master&stageName=Unit%20Tests&jobName=Unit%20Tests&configuration=Unit%20Tests%20macOS)](https://dev.azure.com/cake-contrib/Cake.Issues/_build/latest?definitionId=2&branchName=master)|
-|GitHub Actions|Windows / Ubuntu|N/A|[![Unit tests](https://github.com/cake-contrib/Cake.Issues/actions/workflows/unittests.yml/badge.svg?branch=master)](https://github.com/cake-contrib/Cake.Issues/actions/workflows/unittests.yml)|
+|GitHub Actions|Windows / Ubuntu / macOS (x64)|N/A|[![Unit tests](https://github.com/cake-contrib/Cake.Issues/actions/workflows/unittests.yml/badge.svg?branch=master)](https://github.com/cake-contrib/Cake.Issues/actions/workflows/unittests.yml)|
 
 ## Integration Tests
 
 > Note: The following servers can't report individual status for different packages, runners or operating systems.
 > Click on the build to see details.
-> GitHub Actions covers macOS 15 on ARM64 and macOS 26 on Intel.
+> GitHub Actions covers all standard GitHub-hosted runner images:
+> Windows Server 2022 and 2025 (x64), Windows 11 (ARM64),
+> Ubuntu 22.04, 24.04 and 26.04 (x64 and ARM64) and macOS 15 and 26 (Intel and ARM64).
 
 | CI Server | Runner | Operating System | Develop | Master |
 |:--:|:--:|:--:|:--:|:--:|

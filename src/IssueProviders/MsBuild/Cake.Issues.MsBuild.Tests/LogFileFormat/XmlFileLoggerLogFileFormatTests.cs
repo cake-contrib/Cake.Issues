@@ -1,6 +1,5 @@
 ﻿namespace Cake.Issues.MsBuild.Tests.LogFileFormat;
 
-using System.Runtime.InteropServices;
 using Cake.Core.Diagnostics;
 using Cake.Issues.MsBuild.LogFileFormat;
 
@@ -24,11 +23,11 @@ public sealed class XmlFileLoggerLogFileFormatTests
 
     public sealed class TheReadIssuesMethod
     {
-        [SkippableFact]
+        [Fact]
         public void Should_Read_Full_Log_Correct()
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture = new MsBuildIssuesProviderFixture<XmlFileLoggerLogFileFormat>("FullLog.xml");
@@ -228,11 +227,11 @@ public sealed class XmlFileLoggerLogFileFormatTests
                     .WithPriority(IssuePriority.Warning));
         }
 
-        [SkippableFact]
+        [Fact]
         public void Should_Read_Issue_With_File_Correct()
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture = new MsBuildIssuesProviderFixture<XmlFileLoggerLogFileFormat>("IssueWithFile.xml");
@@ -254,11 +253,11 @@ public sealed class XmlFileLoggerLogFileFormatTests
                     .WithPriority(IssuePriority.Warning));
         }
 
-        [SkippableFact]
+        [Fact]
         public void Should_Read_Issue_With_File_Without_Path_Correct()
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture = new MsBuildIssuesProviderFixture<XmlFileLoggerLogFileFormat>("IssueWithOnlyFileName.xml");
@@ -280,11 +279,11 @@ public sealed class XmlFileLoggerLogFileFormatTests
                     .WithPriority(IssuePriority.Warning));
         }
 
-        [SkippableFact]
+        [Fact]
         public void Should_Read_Issue_With_Line_Zero_Correct()
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given
             var fixture = new MsBuildIssuesProviderFixture<XmlFileLoggerLogFileFormat>("IssueWithLineZero.xml");

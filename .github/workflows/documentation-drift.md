@@ -37,6 +37,7 @@ safe-outputs:
     excluded-files:
       - .appveyor.yml
       - .github/**
+      - .agents/**
       - .azuredevops/**
       - .config/**
       - .devcontainer/**
@@ -46,6 +47,8 @@ safe-outputs:
       - BuildArtifacts/**
       - GitReleaseManager.yaml
       - LICENSE
+      - AGENTS.md
+      - "**/AGENTS.md"
       - azure-pipelines.yml
       - build.ps1
       - build.sh
@@ -57,6 +60,7 @@ safe-outputs:
       - docs/.vscode/**
       - docs/mkdocs.yml
       - docs/requirements.txt
+      - docs/main.py
       - docs/overrides/**
       - docs/snippets/**
       - docs/input/assets/**
@@ -84,9 +88,9 @@ The maintained documentation surfaces are:
 - `CiStatus.md` for build and test matrices and status badges.
 
 Treat source code, tests, build scripts, project files, package specifications,
-and workflow files as evidence only. Do not edit them. Do not edit MkDocs
+and workflow files as evidence only. Do not edit them. Do not edit Zensical
 configuration or tooling (`docs/mkdocs.yml`, `docs/requirements.txt`,
-`docs/overrides/**`, `docs/snippets/**`) or website assets
+`docs/main.py`, `docs/overrides/**`, `docs/snippets/**`) or website assets
 (`docs/input/assets/**`); these are excluded from the pull request and any
 edit to them is discarded.
 
@@ -101,7 +105,9 @@ templates and regeneration process are handled separately.
    changes merged during the review window. Focus on public APIs, aliases,
    options, defaults, supported tools and versions, setup steps, examples,
    build/test matrices, and contributor workflows.
-2. Read `.github/copilot-instructions.md` before assessing changes. Follow the
+2. Read `AGENTS.md` and the relevant nested `AGENTS.md` files, including
+   `docs/AGENTS.md`, before assessing changes. Treat agent instructions and
+   `.agents/skills/**` as evidence only; do not edit them. Follow the
    repository's established documentation structure, terminology, examples,
    and validation commands.
 3. Compare each user-visible change with all relevant maintained documentation
@@ -113,7 +119,7 @@ templates and regeneration process are handled separately.
 5. Preserve existing Markdown style and links. Use Cake Script and Cake
    Frosting examples where the surrounding documentation supports both.
 6. If files under `docs/**` change, install `docs/requirements.txt` and run
-   `mkdocs build --strict` from the `docs` directory. Fix documentation errors
+   `zensical build --strict` from the `docs` directory. Fix documentation errors
    caused by the proposed changes. Do not hide or broadly suppress failures.
 7. Review the final diff and confirm it contains documentation changes only.
 

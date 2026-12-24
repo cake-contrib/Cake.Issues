@@ -7,7 +7,7 @@ Use this skill to finish a release which has been started with the [start-releas
 It replaces the `git flow release finish` workflow previously used for this repository.
 
 See [how to release](../../../docs/input/documentation/contributing/how-to-release.md) for the overall release process
-and [copilot-instructions](../../copilot-instructions.md) for general repository guidance.
+and [AGENTS.md](../../../AGENTS.md) for general repository guidance.
 
 This skill does **not** create Git tags.
 Tags are created by publishing the GitHub release after the release has been finished.
@@ -27,6 +27,7 @@ The history follows previous releases, for example `5.9.1`:
 |\
 | *   Merge branch 'release/X.Y.Z'        <- master (tagged X.Y.Z when the GitHub release is published)
 | |\
+| | * Update Frosting Dependency          (major releases only)
 | | * Update version in examples
 | | * Update release notes link
 | | * Add news entry
@@ -76,7 +77,8 @@ Changes might have been added to the release branch after it was started.
    git --no-pager log --no-merges --format="%h %ad %s" --date=short origin/master..origin/release/X.Y.Z
    ```
 
-3. List commits added after the news entry, ignoring the `Update release notes link` and `Update version in examples` commits:
+3. List commits added after the news entry, ignoring the `Update release notes link`, `Update version in examples`
+   and, for major releases, `Update Frosting Dependency` commits:
 
    ```bash
    git --no-pager log --no-merges --format="%h %s" <news-entry-commit>..origin/release/X.Y.Z
@@ -120,16 +122,14 @@ Possible actions are:
 * Update the news post using the [write-release-notes](../write-release-notes/SKILL.md) skill and commit the change
   with the message `Update news entry`.
 * Assign missing issues or pull requests to the milestone.
-* Regenerate the GitHub release draft from the milestone:
-
-  ```powershell
-  $env:GITHUB_PAT = gh auth token
-  .\build.ps1 --target=releasenotes
-  ```
-
-  ```bash
-  GITHUB_PAT=$(gh auth token) ./build.sh --target=releasenotes
-  ```
+* Refresh the existing GitHub release draft using steps 1-5 of the
+  [create-github-release-draft](../create-github-release-draft/SKILL.md) skill. Use the
+  completed `origin/release/X.Y.Z` SHA as the source, `master` as the target, and the stable
+  version and milestone `X.Y.Z`. This rechecks requirements after all release-preparation
+  commits, including major-release Frosting dependency range updates. Include the release
+  preparation commits in the reviewed source history, but exclude them from Chores as directed
+  by the shared skill. Present the updated notes and get confirmation before replacing the
+  existing draft; do not use GitReleaseManager to overwrite the shared template.
 
 Push any additional commits to the release branch, wait for CI to pass, and repeat this step before continuing.
 

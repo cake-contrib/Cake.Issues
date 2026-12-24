@@ -26,6 +26,7 @@ timeout-minutes: 45
 max-ai-credits: 1000
 checkout:
   ref: ${{ github.event.workflow_run.head_sha }}
+  fetch: ["*"]
   fetch-depth: 0
 runtimes:
   dotnet:

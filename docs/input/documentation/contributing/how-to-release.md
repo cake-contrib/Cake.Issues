@@ -8,7 +8,7 @@ Releases are created from release branches following the [Git Flow] branching mo
 using the [Cake.Recipe release process].
 
 The steps to create a release are automated using [agent skills] available in the
-`.github/skills` directory of the repository, which can be used with GitHub Copilot or any
+`.agents/skills` directory of the repository, which can be used with GitHub Copilot or any
 other agent supporting skills.
 
 ## Prerequisites
@@ -25,7 +25,7 @@ Ask the agent to start the release, e.g. `Start release 6.2.0`.
 This uses the `start-release` skill, which does the following:
 
 1. Creates a branch `release/<VERSION>` from the latest `develop` branch.
-2. Creates a draft release on GitHub with release notes based on the milestone.
+2. Creates a draft release on GitHub with release notes based on the milestone and branch history.
 3. Adds the following commits to the release branch:
     * `Add news entry`: Adds a news post for the release to the website,
       using the `write-release-notes` skill.
@@ -33,11 +33,30 @@ This uses the `start-release` skill, which does the following:
       using the `update-release-notes-link` skill.
     * `Update version in examples`: Updates the version of the addins used in examples on the website,
       using the `update-version-in-examples` skill.
+    * `Update Frosting Dependency` (major releases only): Updates the version ranges of dependencies
+      between Cake.Issues packages in the Cake Frosting NuGet packages to the new major version,
+      using the `update-frosting-dependencies` skill.
 4. Pushes the release branch after confirmation.
 
 Review the news post and the draft release on GitHub and make sure the build of the release
 branch is passing.
 Fixes for the release can be merged into the release branch.
+
+## Beta release
+
+After starting the release, ask the agent to create a beta, e.g. `Create beta release 6.2.0`.
+This uses the `create-beta-release` skill, which does the following:
+
+1. Checks CI and release notes for the release branch.
+2. Proposes the next beta version, starting with `6.2.0-beta.1`.
+3. Creates a prerelease draft targeting `release/6.2.0` after confirmation, without merging branches.
+
+Review and publish the draft on the [GitHub releases page], keeping the release branch as its target
+and **Set as a pre-release** enabled. Publishing creates the tag and triggers a build publishing
+the beta NuGet packages. If the branch changes before publication, recheck CI and release notes.
+
+Beta documentation currently shows the stable version in its installation examples;
+use the published prerelease NuGet package version instead.
 
 ## Finish release
 

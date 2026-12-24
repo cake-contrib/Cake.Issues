@@ -1,6 +1,5 @@
 ﻿namespace Cake.Issues.PullRequests.Tests;
 
-using System.Runtime.InteropServices;
 
 public sealed class PullRequestDiscussionThreadTests
 {
@@ -23,12 +22,12 @@ public sealed class PullRequestDiscussionThreadTests
             result.IsArgumentOutOfRangeException("filePath");
         }
 
-        [SkippableTheory]
+        [Theory]
         [InlineData(@"c:\src\foo.cs")]
         public void Should_Throw_If_File_Path_Is_Absolute_Windows_Path(string filePath)
         {
             // Uses Windows specific paths.
-            Skip.IfNot(RuntimeInformation.IsOSPlatform(OSPlatform.Windows));
+            Assert.SkipUnless(OperatingSystem.IsWindows(), "Requires Windows.");
 
             // Given / When
             var result = Record.Exception(() =>

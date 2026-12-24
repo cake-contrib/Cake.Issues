@@ -1,13 +1,13 @@
 ---
 name: start-release
-description: Start a new Cake Issues release by creating a release branch from develop and preparing it with the news entry, release notes link and version in examples, each in a separate commit. Use this when asked to start, create or prepare a release or release branch.
+description: Start a new Cake Issues release by creating a release branch from develop and preparing it with the news entry, release notes link, version in examples and, for major releases, the Frosting dependency version ranges, each in a separate commit. Use this when asked to start, create or prepare a release or release branch.
 ---
 
 Use this skill to start a new release of Cake Issues.
 It replaces the `git flow release start` workflow previously used for this repository.
 
 See [how to release](../../../docs/input/documentation/contributing/how-to-release.md) for the overall release process
-and [copilot-instructions](../../copilot-instructions.md) for general repository guidance.
+and [AGENTS.md](../../../AGENTS.md) for general repository guidance.
 
 ## Inputs
 
@@ -23,11 +23,15 @@ and [copilot-instructions](../../copilot-instructions.md) for general repository
 Release branches follow the structure of previous releases, for example `release/5.9.1`:
 
 ```text
-* Update version in examples      <- release/X.Y.Z
+* Update Frosting Dependency      <- release/X.Y.Z (major releases only)
+* Update version in examples
 * Update release notes link
 * Add news entry
 * <latest commit on develop>      <- branch point
 ```
+
+For non-major releases the `Update Frosting Dependency` commit is omitted and `Update version in examples`
+is the tip of the release branch.
 
 ## Steps
 
@@ -63,20 +67,16 @@ git switch --no-track -c release/X.Y.Z origin/develop
 
 ### 3. Create the GitHub release draft
 
-The release notes on GitHub are created as a draft from the milestone using GitReleaseManager.
-`GITHUB_PAT` needs to contain a token with permissions to create releases.
+Use the [create-github-release-draft](../create-github-release-draft/SKILL.md) skill for
+version and milestone `X.Y.Z`, with the local `release/X.Y.Z` branch and its recorded SHA
+as source, and `master` as the stable draft target.
+The branch is not pushed yet; do not require a remote release branch.
 
-```powershell
-$env:GITHUB_PAT = gh auth token
-.\build.ps1 --target=releasenotes
-```
-
-```bash
-GITHUB_PAT=$(gh auth token) ./build.sh --target=releasenotes
-```
-
-Verify the draft exists with `gh release view X.Y.Z --repo cake-contrib/Cake.Issues`.
-If creating the draft fails, report the error, and continue using the milestone as source for the news entry.
+The shared skill retains GitReleaseManager draft generation and applies the release template,
+using milestone labels for addin/type grouping and branch history for additional chores.
+Review and confirm the completed notes before creating the draft.
+If creating or formatting the draft fails, report the error and continue using the milestone
+as source for the news entry, explicitly noting that the GitHub draft is incomplete.
 Never publish the draft release. Publishing the release creates the Git tag and is a manual step after the release has been finished.
 
 ### 4. Add news entry
@@ -112,13 +112,30 @@ git add docs/mkdocs.yml
 git commit -m "Update version in examples"
 ```
 
-### 7. Verify
+### 7. Update Frosting dependency version ranges (major releases only)
 
-* `git --no-pager log --oneline origin/develop..release/X.Y.Z` must show exactly the three commits above.
+Only for major releases (`X.0.0`): Use the
+[update-frosting-dependencies](../update-frosting-dependencies/SKILL.md) skill and commit the change separately:
+
+```bash
+git add nuspec/nuget
+git commit -m "Update Frosting Dependency"
+```
+
+### 8. Verify
+
+* `git --no-pager log --oneline origin/develop..release/X.Y.Z` must show exactly the three commits above
+  (four for major releases).
 * Each commit must only contain the files described in the respective step.
+* After all preparation commits, refresh the stable release draft using steps 1-5 of the
+  [create-github-release-draft](../create-github-release-draft/SKILL.md) skill, with the
+  completed `release/X.Y.Z` SHA as the source, `master` as the target and the existing draft
+  as the destination. This rechecks requirements against the versions actually prepared,
+  including major-release Frosting dependency ranges. Present changed notes and get
+  confirmation before updating the draft.
 * Optionally build the website to verify the news post renders correctly.
 
-### 8. Push the release branch
+### 9. Push the release branch
 
 Ask the user for confirmation before pushing. Then push the branch:
 

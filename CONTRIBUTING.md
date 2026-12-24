@@ -21,7 +21,8 @@ General requirements:
 
 For building addins:
 
-* .NET 9 SKD
+* .NET 11 SDK
+* .NET 10 runtime (required for running tests)
 
 For building website:
 
@@ -40,6 +41,12 @@ On OSX/Linux run:
 ```bash
 .\build.sh
 ```
+
+### Running unit tests
+
+The unit tests use xUnit.net v3. Run them from the repository root with
+`.\build.ps1 --target=Test` on Windows or `./build.sh --target=Test` on Linux
+and macOS.
 
 ### Start website
 
