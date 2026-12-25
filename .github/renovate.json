@@ -4,6 +4,9 @@
     "github>cake-contrib/renovate-presets:cake-issues"
   ],
   "prConcurrentLimit": 0,
+  "azure-pipelines": {
+    "enabled": true
+  },
   "customManagers": [
     {
       "customType": "regex",
@@ -199,6 +202,13 @@
     }
   ],
   "packageRules": [
+    {
+      "description": "Keep Azure Pipelines task references on major versions",
+      "matchDatasources": [
+        "azure-pipelines-tasks"
+      ],
+      "extractVersion": "^(?<version>\\d+)"
+    },
     {
       "description": "Keep TFM-specific integration-test SDKs and Docker images on their configured .NET major versions while allowing minor, patch and digest updates",
       "matchFileNames": [
