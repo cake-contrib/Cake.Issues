@@ -1,13 +1,12 @@
-$SCRIPT_NAME = "recipe.cake"
+Push-Location $PSScriptRoot
+try {
+    dotnet tool restore
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-Write-Host "Restoring .NET Core tools"
-dotnet tool restore
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-Write-Host "Bootstrapping Cake"
-dotnet cake $SCRIPT_NAME --bootstrap
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-Write-Host "Running Build"
-dotnet cake $SCRIPT_NAME @args
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    $lockedMode = if ($env:CI -or $env:TF_BUILD -or $env:APPVEYOR) { 'true' } else { 'false' }
+    dotnet run --project build\Build.csproj "-p:RestoreLockedMode=$lockedMode" -- @args
+    exit $LASTEXITCODE
+}
+finally {
+    Pop-Location
+}

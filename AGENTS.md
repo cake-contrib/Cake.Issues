@@ -38,10 +38,9 @@ Run repository build commands from the repository root. Use native shell syntax:
 - Restore missing build tools with `dotnet tool restore`.
 - Add `--verbosity=diagnostic` for detailed build output.
 
-The build is powered by Cake.Recipe (`recipe.cake`), Cake Tool
-(`.config/dotnet-tools.json`), and GitVersion. The SDK pinned in `src/global.json`
-builds the addins; build tools can require additional SDKs. Preserve tool-only
-SDKs configured in CI while those tools need them.
+The build is powered by Cake Frosting (`build/Build.csproj`) and GitVersion
+(`.config/dotnet-tools.json`). The SDK pinned in `src/global.json` builds the
+addins. Install both supported .NET versions to run the unit tests.
 
 | Operation | Bash | PowerShell | Typical duration |
 | --- | --- | --- | --- |

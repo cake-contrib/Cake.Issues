@@ -1,0 +1,845 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net11.0": {
+      "Cake.Codecov": {
+        "type": "Direct",
+        "requested": "[3.0.1, )",
+        "resolved": "3.0.1",
+        "contentHash": "kEBF/3qjq3UwrvISwVEsopIAi3oiZnry3MidHCGKKEgIzyb+pv9vhDGewqQeCIh0Oizb0ayquLp73gnnu5ISNw=="
+      },
+      "Cake.Frosting": {
+        "type": "Direct",
+        "requested": "[7.0.0, )",
+        "resolved": "7.0.0",
+        "contentHash": "X7+SDiIWO0eMVtN45dlOz1DdeL7M5YIKoYXVcVbXaqTqQb8QFL72DCZoERjpKTDBPBuPrTCI6grWOK7yBi0ObQ==",
+        "dependencies": {
+          "Cake.Cli": "7.0.0",
+          "Cake.Common": "7.0.0",
+          "Cake.Core": "7.0.0",
+          "Cake.DotNetTool.Module": "7.0.0",
+          "Cake.NuGet": "7.0.0",
+          "Microsoft.Extensions.DependencyInjection": "11.0.0",
+          "Microsoft.IdentityModel.JsonWebTokens": "8.23.0",
+          "Newtonsoft.Json": "13.0.4",
+          "NuGet.Common": "7.9.0",
+          "NuGet.Credentials": "7.9.0",
+          "NuGet.Frameworks": "7.9.0",
+          "NuGet.Packaging": "7.9.0",
+          "NuGet.Protocol": "7.9.0",
+          "NuGet.Resolver": "7.9.0",
+          "NuGet.Versioning": "7.9.0",
+          "Spectre.Console": "0.57.2",
+          "Spectre.Console.Cli": "0.57.2",
+          "System.Security.Cryptography.Pkcs": "11.0.0"
+        }
+      },
+      "Cake.Frosting.Issues.Recipe": {
+        "type": "Direct",
+        "requested": "[7.0.0, )",
+        "resolved": "7.0.0",
+        "contentHash": "HC9HPE3Y4y6EUCSMC+Zi4rTBzeCPS4EVmJb6OoXXyYDTiI8mTha9uLCbYPaffPOUfPhIgw38PKnk+U826K8nJw==",
+        "dependencies": {
+          "Cake.Frosting.AzureDevOps": "7.0.0",
+          "Cake.Frosting.Git": "5.0.1",
+          "Cake.Frosting.Issues.BuildServer": "7.0.0",
+          "Cake.Frosting.Issues.BuildServer.AppVeyor": "7.0.0",
+          "Cake.Frosting.Issues.BuildServer.GitHubActions": "7.0.0",
+          "Cake.Frosting.Issues.EsLint": "7.0.0",
+          "Cake.Frosting.Issues.InspectCode": "7.0.0",
+          "Cake.Frosting.Issues.Markdownlint": "7.0.0",
+          "Cake.Frosting.Issues.MsBuild": "7.0.0",
+          "Cake.Frosting.Issues.PullRequests": "7.0.0",
+          "Cake.Frosting.Issues.PullRequests.AzureDevOps": "7.0.0",
+          "Cake.Frosting.Issues.Reporting": "7.0.0",
+          "Cake.Frosting.Issues.Reporting.Console": "7.0.0",
+          "Cake.Frosting.Issues.Reporting.Generic": "7.0.0",
+          "Cake.Frosting.Issues.Reporting.Sarif": "7.0.0",
+          "Cake.Frosting.Issues.Sarif": "7.0.0",
+          "Cake.Frosting.Issues.Tap": "7.0.0",
+          "Cake.GitHub": "1.0.0",
+          "Cake.Issues": "7.0.0"
+        }
+      },
+      "NuGet.Packaging": {
+        "type": "Direct",
+        "requested": "[7.9.0, )",
+        "resolved": "7.9.0",
+        "contentHash": "Q2jxuud5kJLV0rUzsC02iC5ts8QsQu9UVyMvF8lULY3TwHL/W/PrnQ9bQFvMR7jJkzF1uilRPI1o+7VOtc2XMg==",
+        "dependencies": {
+          "Newtonsoft.Json": "13.0.3",
+          "NuGet.Configuration": "7.9.0",
+          "NuGet.Versioning": "7.9.0",
+          "System.Security.Cryptography.Pkcs": "8.0.1"
+        }
+      },
+      "Azure.Core": {
+        "type": "Transitive",
+        "resolved": "1.44.1",
+        "contentHash": "YyznXLQZCregzHvioip07/BkzjuWNXogJEVz9T5W6TwjNr17ax41YGzYMptlo2G10oLCuVPoyva62y0SIRDixg==",
+        "dependencies": {
+          "Microsoft.Bcl.AsyncInterfaces": "6.0.0",
+          "System.ClientModel": "1.1.0",
+          "System.Memory.Data": "6.0.0"
+        }
+      },
+      "Azure.Identity": {
+        "type": "Transitive",
+        "resolved": "1.11.4",
+        "contentHash": "Sf4BoE6Q3jTgFkgBkx7qztYOFELBCo+wQgpYDwal/qJ1unBH73ywPztIJKXBXORRzAeNijsuxhk94h0TIMvfYg==",
+        "dependencies": {
+          "Azure.Core": "1.38.0",
+          "Microsoft.Identity.Client": "4.61.3",
+          "Microsoft.Identity.Client.Extensions.Msal": "4.61.3",
+          "System.Security.Cryptography.ProtectedData": "4.7.0"
+        }
+      },
+      "Cake.Cli": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "UltsXwrOD933j5PO6Op5+snyp7D91GUedyQHYzwaVNx3eTUja7DpkCAqBennCmHGwGLlxqYCkCNte+nd+q0cHw==",
+        "dependencies": {
+          "Cake.Common": "7.0.0",
+          "Cake.Core": "7.0.0",
+          "Cake.DotNetTool.Module": "7.0.0",
+          "Cake.NuGet": "7.0.0",
+          "Microsoft.Extensions.DependencyInjection": "11.0.0",
+          "Microsoft.IdentityModel.JsonWebTokens": "8.23.0",
+          "Newtonsoft.Json": "13.0.4",
+          "NuGet.Common": "7.9.0",
+          "NuGet.Credentials": "7.9.0",
+          "NuGet.Frameworks": "7.9.0",
+          "NuGet.Packaging": "7.9.0",
+          "NuGet.Protocol": "7.9.0",
+          "NuGet.Resolver": "7.9.0",
+          "NuGet.Versioning": "7.9.0",
+          "Spectre.Console": "0.57.2",
+          "Spectre.Console.Cli": "0.57.2",
+          "System.Security.Cryptography.Pkcs": "11.0.0"
+        }
+      },
+      "Cake.Common": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "+7IbvL3l+nH6NvKFopTwmlgSKCTnLP5P1aN7Z1HyhzMmL6mvTwJwdp5J2FUsIZEYqXmH7BCWz8w/QeBYh26Gcw==",
+        "dependencies": {
+          "Cake.Core": "7.0.0",
+          "Microsoft.IdentityModel.JsonWebTokens": "8.23.0"
+        }
+      },
+      "Cake.Core": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "Iiq7ncl74HCCl9iKCV2B4wGw/jXfVggp79dq0VKiUnfFnSorcIXNOYmIPknA0h5elFBA8yyCBgD+oenh2STuSQ=="
+      },
+      "Cake.DotNetTool.Module": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "O8/qHX44sxXnPgTvQ5J+M1wu1Fh4X1m1+IcEHarSdQVDIZfPNAEgES1W+w3Efx8vCQ7Co0U7tsJmDEYdbgScdw==",
+        "dependencies": {
+          "Cake.Core": "7.0.0"
+        }
+      },
+      "Cake.Frosting.AzureDevOps": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "62JIKCnHhMjod2p+0NQ3qGuM3vhG6l3qgU8Ag4C8D12owO7Vg9mYOiXzPDxaf6mA9b5ns8yvIRedAn8cymaWmg==",
+        "dependencies": {
+          "Cake.Core": "7.0.0",
+          "Microsoft.Bcl.Cryptography": "10.0.16",
+          "Microsoft.TeamFoundationServer.Client": "20.256.2",
+          "Microsoft.VisualStudio.Services.InteractiveClient": "20.256.2",
+          "System.Configuration.ConfigurationManager": "8.0.0",
+          "System.Drawing.Common": "6.0.0",
+          "System.Security.Cryptography.Xml": "6.0.1",
+          "TfsUrlParser": "1.5.0"
+        }
+      },
+      "Cake.Frosting.Git": {
+        "type": "Transitive",
+        "resolved": "5.0.1",
+        "contentHash": "85K0OGIEHj2oBvhITAJXRix7sUXLMLJmv5CNygH5LDIB3IubW5v7DxHZlyR16+gVgLygSx+DEVPzYLGqRRsR2Q==",
+        "dependencies": {
+          "Cake.Core": "5.0.0",
+          "LibGit2Sharp": "0.30.0"
+        }
+      },
+      "Cake.Frosting.Issues.BuildServer": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "Zg+aVUf0AcT1pEz3aY2OnUlN7LzY6SohFscC76wNNFX2LwzHeLmaplsLUH9l9HFk9lNAu/myH5o0Y5H9tQ/lSA==",
+        "dependencies": {
+          "Cake.Core": "7.0.0",
+          "Cake.Issues": "[7.0.0-beta0001, 8.0.0)",
+          "Spectre.Console": "0.57.2"
+        }
+      },
+      "Cake.Frosting.Issues.BuildServer.AppVeyor": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "lOcrJoKQCsIl34T53AIRn9zDBxzhFyu1KYX+MCRs/YANo/xQ0eC821hI3lF7sL/nd4MsLhqHqDrBHOxLg5XZDA==",
+        "dependencies": {
+          "Cake.Common": "7.0.0",
+          "Cake.Frosting.Issues.BuildServer": "[7.0.0-beta0001, 8.0.0)",
+          "Microsoft.Bcl.Cryptography": "10.0.16"
+        }
+      },
+      "Cake.Frosting.Issues.BuildServer.GitHubActions": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "2Yt8AQFrH7zDddGpD7Fzrtv0Cp/FrYzwY3b4hoxM2WndABKlNjFQtqiXVqz4OyqPUWNwZA9/231HnfN1IAKDJg==",
+        "dependencies": {
+          "Cake.Frosting.Issues.PullRequests": "[7.0.0-beta0001, 8.0.0)"
+        }
+      },
+      "Cake.Frosting.Issues.EsLint": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "1LffnyBBu+nfVWsaNejEVt+5P0Kb31HjXlDlkqoKu73GqCU3XH6o72Uc6oKpNT90EZVeLwV+WoSAdtV1REka/A==",
+        "dependencies": {
+          "Cake.Core": "7.0.0",
+          "Cake.Issues": "[7.0.0-beta0001, 8.0.0)"
+        }
+      },
+      "Cake.Frosting.Issues.InspectCode": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "tS06oEKTfsxoeUPOc0UhOrWXeYRPcza4j/z6tmZ9Zc0zySnY/zBGazAWQw+lFSPZosKXkX6wumefoK5LKX8kbw==",
+        "dependencies": {
+          "Cake.Core": "7.0.0",
+          "Cake.Issues": "[7.0.0-beta0001, 8.0.0)"
+        }
+      },
+      "Cake.Frosting.Issues.Markdownlint": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "5ij7gJIUVMM1EAI4mt7nmp1rsmnaIlX90T41d/g4hTI063nZpzFjT2puv8q7hiqdAAOxpFRCtRATnqtnJsMoQg==",
+        "dependencies": {
+          "Cake.Core": "7.0.0",
+          "Cake.Issues": "[7.0.0-beta0001, 8.0.0)"
+        }
+      },
+      "Cake.Frosting.Issues.MsBuild": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "sD6FmPh6GCAxr8UObVaUi6SvUTBt2sAMLvro9NMDUbOZvTmj1iiPDtQFB6gZDISQxDce/8hxM8IoykzImr63rg==",
+        "dependencies": {
+          "Cake.Core": "7.0.0",
+          "Cake.Issues": "[7.0.0-beta0001, 8.0.0)",
+          "MSBuild.StructuredLogger": "2.3.269"
+        }
+      },
+      "Cake.Frosting.Issues.PullRequests": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "Sy+1uXEDfw2W9/d+CXjE3RmkKI7sSnDbgFIyrk1800na5U17X/s7JAFBx9BDS/n1ZWmPZ42OnjvT48/Z2GKGVw==",
+        "dependencies": {
+          "Cake.Core": "7.0.0",
+          "Cake.Issues": "[7.0.0-beta0001, 8.0.0)",
+          "Spectre.Console": "0.57.2"
+        }
+      },
+      "Cake.Frosting.Issues.PullRequests.AzureDevOps": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "kkv0sW3TXRlH+mczBYYPxtnl0tRU7iCXGyo8tiuMf4JBOMcfJHsGKwD5sNmosOS4CNB9gzAgThVp/zoaICBqQw==",
+        "dependencies": {
+          "Cake.Frosting.AzureDevOps": "7.0.0",
+          "Cake.Frosting.Issues.PullRequests": "[7.0.0-beta0001, 8.0.0)"
+        }
+      },
+      "Cake.Frosting.Issues.Reporting": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "amU8CWP0WduUDxSUq3V0T0X8IavukByMUlcB/KUP17tYnv7PjU+5Jlqo+JWnv+Btg0MBlj2pSt+ztZ0vsfl6yQ==",
+        "dependencies": {
+          "Cake.Core": "7.0.0",
+          "Cake.Issues": "[7.0.0-beta0001, 8.0.0)"
+        }
+      },
+      "Cake.Frosting.Issues.Reporting.Console": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "aJ6DeaICjMJzJAoNDGh99h4pWpKAikOzuTTEN5RcMBfBht1IYrnErhXAqnzIWvJMCKPI+T+R6xbh+r9jdXDu0g==",
+        "dependencies": {
+          "Cake.Frosting.Issues.Reporting": "[7.0.0-beta0001, 8.0.0)",
+          "Errata": "0.16.0"
+        }
+      },
+      "Cake.Frosting.Issues.Reporting.Generic": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "PzBwPa3hfrVmg2UKDixZUa1L8Oqs4QaWM0i6v+p5fBhhkP6La7U2fAoDmUnJPdFaTki/Dl73cL7pnMF474VxmA==",
+        "dependencies": {
+          "Cake.Frosting.Issues.Reporting": "[7.0.0-beta0001, 8.0.0)",
+          "Gazorator": "0.5.2"
+        }
+      },
+      "Cake.Frosting.Issues.Reporting.Sarif": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "qNsFUytwJFimnL9R1qQEMH3oRTdoSrCqwyas2E5PDAVvsQfVu38str4M1Tq2HDMWEucxy7m7F8ENX04ILsP1XQ==",
+        "dependencies": {
+          "Cake.Frosting.Issues.Reporting": "[7.0.0-beta0001, 8.0.0)",
+          "Sarif.Sdk": "5.9.0"
+        }
+      },
+      "Cake.Frosting.Issues.Sarif": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "Kdz0Qks6mTNeFrX5RG3Qk2he0Rq/T9fiJjPTN9neQNVbhM48VnUAMjOvZb/kEH7j+Wr1FR+t3uuvG38pVBZHBQ==",
+        "dependencies": {
+          "Cake.Core": "7.0.0",
+          "Cake.Issues": "[7.0.0-beta0001, 8.0.0)",
+          "Sarif.Sdk": "5.9.0"
+        }
+      },
+      "Cake.Frosting.Issues.Tap": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "ZEO6GRh0gUwM1nS7ljWiENe9ztrvaVxp3yohvdmC8Mnex8E66fu4puples5p75UKnaS+qbK8KW5qr0uko+khKw==",
+        "dependencies": {
+          "Cake.Core": "7.0.0",
+          "Cake.Issues": "[7.0.0-beta0001, 8.0.0)",
+          "YamlDotNet": "18.1.0"
+        }
+      },
+      "Cake.GitHub": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "/FTtLXMk9XPMtMukfUopgr5YrL0Fqjizdg48uAT6AJE+Jfk54a31wbJeq8VfJcI+++8zZuqy+afZ7TTxz8MBvg==",
+        "dependencies": {
+          "Octokit": "13.0.1"
+        }
+      },
+      "Cake.Issues": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "BucKRZRF8ELvhHNOt3RltrHsqaloXIvIK+S2bSMjO3wo4TN95GY/WLf/Nc+gx4XZZQaFqFBvgbHtsIPbMEeC2g=="
+      },
+      "Cake.NuGet": {
+        "type": "Transitive",
+        "resolved": "7.0.0",
+        "contentHash": "eENZP5wVly0uyRv7FPnXI/FWZyo4eriml83RfEwGIAJH/AJJgEe3AcpF4TCGG/lwY/shZLTHrVoz5pZbxpxFRw==",
+        "dependencies": {
+          "Cake.Core": "7.0.0",
+          "Newtonsoft.Json": "13.0.4",
+          "NuGet.Common": "7.9.0",
+          "NuGet.Credentials": "7.9.0",
+          "NuGet.Frameworks": "7.9.0",
+          "NuGet.Packaging": "7.9.0",
+          "NuGet.Protocol": "7.9.0",
+          "NuGet.Resolver": "7.9.0",
+          "NuGet.Versioning": "7.9.0",
+          "System.Security.Cryptography.Pkcs": "11.0.0"
+        }
+      },
+      "Errata": {
+        "type": "Transitive",
+        "resolved": "0.16.0",
+        "contentHash": "dh9lkqufnkWdoulu8/fgJ4azCECFuyixtnPNdktBCCk63ggQio2b+fFPrp/XMkfOdPCFvnqiBeEXw4epk3q1bQ==",
+        "dependencies": {
+          "Spectre.Console": "0.55.0"
+        }
+      },
+      "Gazorator": {
+        "type": "Transitive",
+        "resolved": "0.5.2",
+        "contentHash": "uklfp4SJm7yLrpo4U+ZaCuK/1FRwx/BxQESwyZ6KtBQAi5OHe0Zh/+sOAAed8e/cATbSav1ZSCar3haslPiO/A==",
+        "dependencies": {
+          "Microsoft.AspNetCore.Razor.Language": "3.1.5",
+          "Microsoft.CodeAnalysis.CSharp.Scripting": "3.6.0"
+        }
+      },
+      "LibGit2Sharp": {
+        "type": "Transitive",
+        "resolved": "0.30.0",
+        "contentHash": "1cBg/7nz6q+yzvComhqQaTS4nbXloLp/x29ZgY/Rr82ohpkuaWT8ZYzsPLFvs1zmCh/4xQbVt5sQxazGblgRig==",
+        "dependencies": {
+          "LibGit2Sharp.NativeBinaries": "[2.0.322]"
+        }
+      },
+      "LibGit2Sharp.NativeBinaries": {
+        "type": "Transitive",
+        "resolved": "2.0.322",
+        "contentHash": "EWQaEevzc8uS1ZGS6T83jqUPBY//2WUSCHwbZHBoHOjlfSehqr30nm/VAhJPzjam/69sv7nlLKVcho9t2XuR/Q=="
+      },
+      "Microsoft.AspNet.WebApi.Client": {
+        "type": "Transitive",
+        "resolved": "5.2.7",
+        "contentHash": "/76fAHknzvFqbznS6Uj2sOyE9rJB3PltY+f53TH8dX9RiGhk02EhuFCWljSj5nnqKaTsmma8DFR50OGyQ4yJ1g==",
+        "dependencies": {
+          "Newtonsoft.Json": "10.0.1",
+          "Newtonsoft.Json.Bson": "1.0.1"
+        }
+      },
+      "Microsoft.AspNetCore.Razor.Language": {
+        "type": "Transitive",
+        "resolved": "3.1.5",
+        "contentHash": "/3eAIITTRDwTeT2AM9vB55VBkIA22mWByrJlPrd3OVKzOShpOtVzIIPnVjZ+543bu8aqfJspOs/wyBLx+//BmA=="
+      },
+      "Microsoft.Bcl.AsyncInterfaces": {
+        "type": "Transitive",
+        "resolved": "6.0.0",
+        "contentHash": "UcSjPsst+DfAdJGVDsu346FX0ci0ah+lw3WRtn18NUwEqRt70HaOQ7lI72vy3+1LxtqI3T5GWwV39rQSrCzAeg=="
+      },
+      "Microsoft.Bcl.Cryptography": {
+        "type": "Transitive",
+        "resolved": "10.0.16",
+        "contentHash": "RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA=="
+      },
+      "Microsoft.Build.Framework": {
+        "type": "Transitive",
+        "resolved": "17.5.0",
+        "contentHash": "j1AJfnCY8+dfc8rB3P/9o8P4174kZbEKwhLdkvLObvTGM6kfIZEgWYgd3IN7xJbNdxDfr9rT8Vr7/DaevyWKNg==",
+        "dependencies": {
+          "System.Security.Permissions": "6.0.0"
+        }
+      },
+      "Microsoft.Build.Utilities.Core": {
+        "type": "Transitive",
+        "resolved": "17.5.0",
+        "contentHash": "fKsS1AND9Jk8etIze+0PRK0OoxeUWEK3Ulrc+MFQr+1aekvLztnC1Tdpwt3Edp2485l0lGWFz+oSn/BIoxJV8A==",
+        "dependencies": {
+          "Microsoft.Build.Framework": "17.5.0",
+          "Microsoft.NET.StringTools": "17.5.0",
+          "System.Configuration.ConfigurationManager": "6.0.0"
+        }
+      },
+      "Microsoft.CodeAnalysis.Analyzers": {
+        "type": "Transitive",
+        "resolved": "3.0.0",
+        "contentHash": "ojG5pGAhTPmjxRGTNvuszO3H8XPZqksDwr9xLd4Ae/JBjZZdl6GuoLk7uLMf+o7yl5wO0TAqoWcEKkEWqrZE5g=="
+      },
+      "Microsoft.CodeAnalysis.Common": {
+        "type": "Transitive",
+        "resolved": "3.6.0",
+        "contentHash": "jQxDeYyQbNZwx/9O8hiyApTqZ7+KR3xVA6Ogbb50qsODfjAKRWuH7z3lGkU/62PYUz4yiDtgXlRtntWNdhFPfQ==",
+        "dependencies": {
+          "Microsoft.CodeAnalysis.Analyzers": "3.0.0"
+        }
+      },
+      "Microsoft.CodeAnalysis.CSharp": {
+        "type": "Transitive",
+        "resolved": "3.6.0",
+        "contentHash": "kflVAdezWxqIfKNvEi4cmWZchX0Cgm3bRk1asYSnAQWQPTMddecrHzb9D8+ZDfYUeyYKkF4DETwjmONeSChCqA==",
+        "dependencies": {
+          "Microsoft.CodeAnalysis.Common": "[3.6.0]"
+        }
+      },
+      "Microsoft.CodeAnalysis.CSharp.Scripting": {
+        "type": "Transitive",
+        "resolved": "3.6.0",
+        "contentHash": "XAp7xqEdjrH8LvdjZSXesmh1GiGY1n8pgWTyKzCEppbErX4K61KousT2SKS4NXCDQ5rkaHQtuZ2ptgxUIVEeIQ==",
+        "dependencies": {
+          "Microsoft.CodeAnalysis.CSharp": "[3.6.0]",
+          "Microsoft.CodeAnalysis.Common": "[3.6.0]",
+          "Microsoft.CodeAnalysis.Scripting.Common": "[3.6.0]"
+        }
+      },
+      "Microsoft.CodeAnalysis.Scripting.Common": {
+        "type": "Transitive",
+        "resolved": "3.6.0",
+        "contentHash": "xC8O1XmEjufDQrY3Ppzmnpufm/YBZb1/vhQwc3xd9/Aio5sL+PCfHNANkcGlCONs5EZQNCEK+K0eYs+S6pdQvQ==",
+        "dependencies": {
+          "Microsoft.CodeAnalysis.Common": "[3.6.0]"
+        }
+      },
+      "Microsoft.Data.SqlClient": {
+        "type": "Transitive",
+        "resolved": "5.2.2",
+        "contentHash": "mtoeRMh7F/OA536c/Cnh8L4H0uLSKB5kSmoi54oN7Fp0hNJDy22IqyMhaMH4PkDCqI7xL//Fvg9ldtuPHG0h5g==",
+        "dependencies": {
+          "Azure.Identity": "1.11.4",
+          "Microsoft.Data.SqlClient.SNI.runtime": "5.2.0",
+          "Microsoft.Identity.Client": "4.61.3",
+          "Microsoft.IdentityModel.JsonWebTokens": "6.35.0",
+          "Microsoft.IdentityModel.Protocols.OpenIdConnect": "6.35.0",
+          "Microsoft.SqlServer.Server": "1.0.0",
+          "System.Configuration.ConfigurationManager": "8.0.0",
+          "System.Runtime.Caching": "8.0.0"
+        }
+      },
+      "Microsoft.Data.SqlClient.SNI.runtime": {
+        "type": "Transitive",
+        "resolved": "5.2.0",
+        "contentHash": "po1jhvFd+8pbfvJR/puh+fkHi0GRanAdvayh/0e47yaM6CXWZ6opUjCMFuYlAnD2LcbyvQE7fPJKvogmaUcN+w=="
+      },
+      "Microsoft.Diagnostics.Tracing.EventRegister": {
+        "type": "Transitive",
+        "resolved": "1.1.28",
+        "contentHash": "VXTPYySeOmpMFejW2t4uau3t5h92LYKT9zM3kR06qeUNM9vQxG3S5nB6EhuKyf+F7Ze92Y6614MvjkxH14NJkQ=="
+      },
+      "Microsoft.Diagnostics.Tracing.TraceEvent": {
+        "type": "Transitive",
+        "resolved": "3.1.3",
+        "contentHash": "0i45LzMkHfWKcDZxzyGbE0TiRVRNvr8k+Snrgf1OT/8txwBi6opm3G8rCB7OAM6G4m61Jzd+ZaJ6YAyRGlE9TQ=="
+      },
+      "Microsoft.Extensions.DependencyInjection": {
+        "type": "Transitive",
+        "resolved": "11.0.0",
+        "contentHash": "KygQMITBDDPXw7+AAgdwQvVAaTXuDsc1iCAuvhO73ERxKX+d92cdbgZmpoYF7DIUq2hfs/yO2KD87uIreRy3MA=="
+      },
+      "Microsoft.Extensions.ObjectPool": {
+        "type": "Transitive",
+        "resolved": "5.0.10",
+        "contentHash": "pp9tbGqIhdEXL6Q1yJl+zevAJSq4BsxqhS1GXzBvEsEz9DDNu9GLNzgUy2xyFc4YjB4m4Ff2YEWTnvQvVYdkvQ=="
+      },
+      "Microsoft.Identity.Client": {
+        "type": "Transitive",
+        "resolved": "4.70.0",
+        "contentHash": "ojVzpYG+qUV0H1RWWq7VQ9BJFWD8iaIoblApa5shGqCOo3fqGU5tv6xOIISkHf9y6uIJVSM+p7Dw+n0avrj+xA==",
+        "dependencies": {
+          "Microsoft.IdentityModel.Abstractions": "6.35.0"
+        }
+      },
+      "Microsoft.Identity.Client.Extensions.Msal": {
+        "type": "Transitive",
+        "resolved": "4.61.3",
+        "contentHash": "PWnJcznrSGr25MN8ajlc2XIDW4zCFu0U6FkpaNLEWLgd1NgFCp5uDY3mqLDgM8zCN8hqj8yo5wHYfLB2HjcdGw==",
+        "dependencies": {
+          "Microsoft.Identity.Client": "4.61.3",
+          "System.Security.Cryptography.ProtectedData": "4.5.0"
+        }
+      },
+      "Microsoft.IdentityModel.Abstractions": {
+        "type": "Transitive",
+        "resolved": "8.23.0",
+        "contentHash": "JjiBkKj12OKvuWr+kB5sQwb7fmWW5bi03Mq/rd2Fu/7YwZ1RWQO9KhI9lBxki4o1VvY0wzqny8c7nwx1uuZzVg=="
+      },
+      "Microsoft.IdentityModel.JsonWebTokens": {
+        "type": "Transitive",
+        "resolved": "8.23.0",
+        "contentHash": "ePEm+mv5iswzckE3mygh52uFUeQpVlHa1B10nS4jpEyNV5tL1mLgRS9U5sMaRlhsPRsZ1DJP0+FhxSrOIfMGIg==",
+        "dependencies": {
+          "Microsoft.IdentityModel.Tokens": "8.23.0"
+        }
+      },
+      "Microsoft.IdentityModel.Logging": {
+        "type": "Transitive",
+        "resolved": "8.23.0",
+        "contentHash": "wSXXOoV4b4hhRcC492jyNBZkO0LWrcWtWP5Cl5ujrON3vTMlufXDT39gTZfBhFAZCV2XJtNU6DLHMDR6E9YpUg==",
+        "dependencies": {
+          "Microsoft.IdentityModel.Abstractions": "8.23.0"
+        }
+      },
+      "Microsoft.IdentityModel.Protocols": {
+        "type": "Transitive",
+        "resolved": "6.35.0",
+        "contentHash": "BPQhlDzdFvv1PzaUxNSk+VEPwezlDEVADIKmyxubw7IiELK18uJ06RQ9QKKkds30XI+gDu9n8j24XQ8w7fjWcg==",
+        "dependencies": {
+          "Microsoft.IdentityModel.Logging": "6.35.0",
+          "Microsoft.IdentityModel.Tokens": "6.35.0"
+        }
+      },
+      "Microsoft.IdentityModel.Protocols.OpenIdConnect": {
+        "type": "Transitive",
+        "resolved": "6.35.0",
+        "contentHash": "LMtVqnECCCdSmyFoCOxIE5tXQqkOLrvGrL7OxHg41DIm1bpWtaCdGyVcTAfOQpJXvzND9zUKIN/lhngPkYR8vg==",
+        "dependencies": {
+          "Microsoft.IdentityModel.Protocols": "6.35.0",
+          "System.IdentityModel.Tokens.Jwt": "6.35.0"
+        }
+      },
+      "Microsoft.IdentityModel.Tokens": {
+        "type": "Transitive",
+        "resolved": "8.23.0",
+        "contentHash": "PUowLq8gqICt+oepHWmKBOJmnVmWoQ5dOVn2CgwFMBZZOAEMHgCQLWs8ONYdsjAyjhDHaFy+AAx0OMG/oV06Zw==",
+        "dependencies": {
+          "Microsoft.Bcl.Cryptography": "10.0.2",
+          "Microsoft.IdentityModel.Logging": "8.23.0"
+        }
+      },
+      "Microsoft.NET.StringTools": {
+        "type": "Transitive",
+        "resolved": "17.5.0",
+        "contentHash": "EWy7NK9ZYYBDkUDyh087ML9ygKA30aFtWwxubAewyj9dxsEME85rrv4Vu6a8O9hgbLPtyN91lyWBzpVrUPuqwA=="
+      },
+      "Microsoft.SqlServer.Server": {
+        "type": "Transitive",
+        "resolved": "1.0.0",
+        "contentHash": "N4KeF3cpcm1PUHym1RmakkzfkEv3GRMyofVv40uXsQhCQeglr2OHNcUk2WOG51AKpGO8ynGpo9M/kFXSzghwug=="
+      },
+      "Microsoft.TeamFoundation.DistributedTask.Common.Contracts": {
+        "type": "Transitive",
+        "resolved": "20.256.2",
+        "contentHash": "Nkkhc2iOJR6gQiMkwSqPeB393bifBDzDi34pe4p8yOiPKlGPACE9OqW5KeSzUnPuMOl9/L8AXDD+v2OOv+xiTg==",
+        "dependencies": {
+          "Microsoft.VisualStudio.Services.Client": "[20.256.2]"
+        }
+      },
+      "Microsoft.TeamFoundationServer.Client": {
+        "type": "Transitive",
+        "resolved": "20.256.2",
+        "contentHash": "yxQSMVwy/Csx0Oet0rCW/TSXNCnf0uhxCBWUtzet3GL48Sildpg+iZUI7jQ8dgej+/oV8zzxMyCdMV9T16rCQw==",
+        "dependencies": {
+          "Microsoft.AspNet.WebApi.Client": "5.2.7",
+          "Microsoft.TeamFoundation.DistributedTask.Common.Contracts": "[20.256.2]",
+          "Microsoft.VisualStudio.Services.Client": "[20.256.2]",
+          "Newtonsoft.Json": "13.0.3"
+        }
+      },
+      "Microsoft.VisualStudio.Services.Client": {
+        "type": "Transitive",
+        "resolved": "20.256.2",
+        "contentHash": "/Vu9zVrb3YtSM/6LT/2Orvzh4INXlRx63TNdY6JL3w+RJ++7tcqaAO/T2GFoZL3cB3OQHKz/lG+KRS+atlfHgg==",
+        "dependencies": {
+          "Microsoft.AspNet.WebApi.Client": "5.2.7",
+          "Microsoft.Data.SqlClient": "5.2.2",
+          "Microsoft.Identity.Client": "4.70.0",
+          "Newtonsoft.Json": "13.0.3",
+          "System.Configuration.ConfigurationManager": "6.0.1",
+          "System.Security.Cryptography.Pkcs": "6.0.4",
+          "System.Security.Cryptography.ProtectedData": "6.0.0",
+          "System.ServiceModel.Primitives": "4.10.0",
+          "System.Xml.XPath.XmlDocument": "4.3.0"
+        }
+      },
+      "Microsoft.VisualStudio.Services.InteractiveClient": {
+        "type": "Transitive",
+        "resolved": "20.256.2",
+        "contentHash": "HCl7JPExNg7Rqt/XuBmj4AGdF2F7UFH13iVMlfbO0osSwCQDC173q04x8DdD+rJmip4F3TJP/liDuRWFIoiRtA==",
+        "dependencies": {
+          "Azure.Core": "1.44.1",
+          "Microsoft.Identity.Client": "4.70.0",
+          "Microsoft.VisualStudio.Services.Client": "[20.256.2]",
+          "Newtonsoft.Json": "13.0.3",
+          "System.ClientModel": "1.3.0"
+        }
+      },
+      "Microsoft.Win32.SystemEvents": {
+        "type": "Transitive",
+        "resolved": "6.0.0",
+        "contentHash": "hqTM5628jSsQiv+HGpiq3WKBl2c8v1KZfby2J6Pr7pEPlK9waPdgEO6b8A/+/xn/yZ9ulv8HuqK71ONy2tg67A=="
+      },
+      "MSBuild.StructuredLogger": {
+        "type": "Transitive",
+        "resolved": "2.3.269",
+        "contentHash": "m3mgwxcJ3cl8+FA8k99lwIjGybfJsDdcnkrVZheTyr/WQS+2DV55tgc7AQsBfOstJfNYNFXhBsXvi28fjAbD1Q==",
+        "dependencies": {
+          "Microsoft.Build.Framework": "17.5.0",
+          "Microsoft.Build.Utilities.Core": "17.5.0"
+        }
+      },
+      "Newtonsoft.Json": {
+        "type": "Transitive",
+        "resolved": "13.0.4",
+        "contentHash": "pdgNNMai3zv51W5aq268sujXUyx7SNdE2bj1wZcWjAQrKMFZV260lbqYop1d2GM67JI1huLRwxo9ZqnfF/lC6A=="
+      },
+      "Newtonsoft.Json.Bson": {
+        "type": "Transitive",
+        "resolved": "1.0.1",
+        "contentHash": "5PYT/IqQ+UK31AmZiSS102R6EsTo+LGTSI8bp7WAUqDKaF4wHXD8U9u4WxTI1vc64tYi++8p3dk3WWNqPFgldw==",
+        "dependencies": {
+          "Newtonsoft.Json": "10.0.1"
+        }
+      },
+      "NuGet.Common": {
+        "type": "Transitive",
+        "resolved": "7.9.0",
+        "contentHash": "OWFEzHpwvgzSaHYmWzfbyTm6oBOy/BFSFEDk73zM9jiJaxdopYZ/DrqIQogaM3F+ZGTppBJffmzu5adetEI/YA==",
+        "dependencies": {
+          "NuGet.Frameworks": "7.9.0"
+        }
+      },
+      "NuGet.Configuration": {
+        "type": "Transitive",
+        "resolved": "7.9.0",
+        "contentHash": "oY9XZp+TWjOmiGmU4R4JWBRY3F4TAVo7tqPr/z7MOsFcEpdYHMryjNSscoLBxUTR3WmFmYgO0Gvu4eRbz6pzOg==",
+        "dependencies": {
+          "NuGet.Common": "7.9.0",
+          "System.Security.Cryptography.ProtectedData": "8.0.0"
+        }
+      },
+      "NuGet.Credentials": {
+        "type": "Transitive",
+        "resolved": "7.9.0",
+        "contentHash": "K+etX+2rEk7nLVd3a6vA/7hjARtiDORoaGgIUYul4hj3VSXC1Icj+PSdBygjQ0c4CmUC3i+Zqoaz7F1EwD+DBw==",
+        "dependencies": {
+          "NuGet.Protocol": "7.9.0"
+        }
+      },
+      "NuGet.Frameworks": {
+        "type": "Transitive",
+        "resolved": "7.9.0",
+        "contentHash": "w2adPmgUafmW9ON1MzDjuHmViN0vtiPV48Dz3OE6px8BiGSqrnWHOjwFEPOEPAZx20J1c7bxp90Hxo9l4xGWtw=="
+      },
+      "NuGet.Protocol": {
+        "type": "Transitive",
+        "resolved": "7.9.0",
+        "contentHash": "Ts0qPUGJYfFHhlNSSWWrkaSG6++WqS6ry32WmQA7eNdzTc9SumyhDflITcusBYkT6pEQD5BI1UEByakciV3s0A==",
+        "dependencies": {
+          "NuGet.Packaging": "7.9.0"
+        }
+      },
+      "NuGet.Resolver": {
+        "type": "Transitive",
+        "resolved": "7.9.0",
+        "contentHash": "AeambHAB0Cq/BFR84mQvV92kPJAglFt8eVQTAYey58wEfgQaajk/RysHJVX3wP9Hr7/NfpDLIIsJdVH4Yub+og==",
+        "dependencies": {
+          "NuGet.Protocol": "7.9.0"
+        }
+      },
+      "NuGet.Versioning": {
+        "type": "Transitive",
+        "resolved": "7.9.0",
+        "contentHash": "r4sZuVpVqwSBLe4qYDrnpScqdyctlRXg0HSF5OoCGkeBc8b+o8BBYHuI/u1RoWYX78PbieijU13TBt71/Xf3lw=="
+      },
+      "Octokit": {
+        "type": "Transitive",
+        "resolved": "13.0.1",
+        "contentHash": "tjXTa2FXzbd3n17VWpi8UXe05EIJqHcWJW8C2kukftIve00duWiZL8x4i1vlZQ0zQ4RbRANbRc7J5K7Co/1spQ=="
+      },
+      "Sarif.Sdk": {
+        "type": "Transitive",
+        "resolved": "5.9.0",
+        "contentHash": "9eA7ZL6HtDzJyAhCMKw8O/v8ZnEcH2Lg9p5LUtr/6jCbJO0arGGqb9QKkKOuctgcUADe5tUcvGxuecFooc7OPA==",
+        "dependencies": {
+          "Microsoft.Diagnostics.Tracing.EventRegister": "1.1.28",
+          "Microsoft.Diagnostics.Tracing.TraceEvent": "3.1.3",
+          "Newtonsoft.Json": "13.0.3"
+        }
+      },
+      "Spectre.Console": {
+        "type": "Transitive",
+        "resolved": "0.57.2",
+        "contentHash": "wzsB+P9i6F9G+cFOJxRotCiQWNSzZVAMxi8YMiHlGXXU1JLMXGp7zSSqBMmROZS2bzpK5jk+Saa7Evp8HwqhKg==",
+        "dependencies": {
+          "Spectre.Console.Ansi": "0.57.2"
+        }
+      },
+      "Spectre.Console.Ansi": {
+        "type": "Transitive",
+        "resolved": "0.57.2",
+        "contentHash": "Y1+u73shwP+JYHmrkdN6bSt2kaGBEAafhi2nrecczbXdFRey+k7J/WF9YPfcB0rqivv2S8fmif6FSBq9m/AFvw=="
+      },
+      "Spectre.Console.Cli": {
+        "type": "Transitive",
+        "resolved": "0.57.2",
+        "contentHash": "EAiwpJXAAvhyyzH6hljVo7z19ahG7WM+zViKEHtUagyPymYfJrsainXDOHzUakBHj6VYEpuaqPAShgqvs1N9aQ==",
+        "dependencies": {
+          "Spectre.Console": "0.57.2"
+        }
+      },
+      "System.ClientModel": {
+        "type": "Transitive",
+        "resolved": "1.3.0",
+        "contentHash": "dt2n0G1jAfFOxBWk+39CVS05DE+ZXCPExc/XcXYQfn/eiMxURWvMB76yKzBlyD8yjM08d5c/2/AEOp/7mKo9vw==",
+        "dependencies": {
+          "System.Memory.Data": "6.0.0"
+        }
+      },
+      "System.Configuration.ConfigurationManager": {
+        "type": "Transitive",
+        "resolved": "8.0.0",
+        "contentHash": "JlYi9XVvIREURRUlGMr1F6vOFLk7YSY4p1vHo4kX3tQ0AGrjqlRWHDi66ImHhy6qwXBG3BJ6Y1QlYQ+Qz6Xgww==",
+        "dependencies": {
+          "System.Diagnostics.EventLog": "8.0.0",
+          "System.Security.Cryptography.ProtectedData": "8.0.0"
+        }
+      },
+      "System.Diagnostics.EventLog": {
+        "type": "Transitive",
+        "resolved": "8.0.0",
+        "contentHash": "fdYxcRjQqTTacKId/2IECojlDSFvp7LP5N78+0z/xH7v/Tuw5ZAxu23Y6PTCRinqyu2ePx+Gn1098NC6jM6d+A=="
+      },
+      "System.Drawing.Common": {
+        "type": "Transitive",
+        "resolved": "6.0.0",
+        "contentHash": "NfuoKUiP2nUWwKZN6twGqXioIe1zVD0RIj2t976A+czLHr2nY454RwwXs6JU9Htc6mwqL6Dn/nEL3dpVf2jOhg==",
+        "dependencies": {
+          "Microsoft.Win32.SystemEvents": "6.0.0"
+        }
+      },
+      "System.IdentityModel.Tokens.Jwt": {
+        "type": "Transitive",
+        "resolved": "6.35.0",
+        "contentHash": "yxGIQd3BFK7F6S62/7RdZk3C/mfwyVxvh6ngd1VYMBmbJ1YZZA9+Ku6suylVtso0FjI0wbElpJ0d27CdsyLpBQ==",
+        "dependencies": {
+          "Microsoft.IdentityModel.JsonWebTokens": "6.35.0",
+          "Microsoft.IdentityModel.Tokens": "6.35.0"
+        }
+      },
+      "System.Memory.Data": {
+        "type": "Transitive",
+        "resolved": "6.0.0",
+        "contentHash": "ntFHArH3I4Lpjf5m4DCXQHJuGwWPNVJPaAvM95Jy/u+2Yzt2ryiyIN04LAogkjP9DeRcEOiviAjQotfmPq/FrQ=="
+      },
+      "System.Private.ServiceModel": {
+        "type": "Transitive",
+        "resolved": "4.10.0",
+        "contentHash": "dB4hD50X7FaCCPoMJ+TShvSVXEHWBD/GKEd494N4a3V+avJmNFmKK7bM40J1zsj+QWt66DG2YkwWlRf/OHx8zw==",
+        "dependencies": {
+          "Microsoft.Bcl.AsyncInterfaces": "5.0.0",
+          "Microsoft.Extensions.ObjectPool": "5.0.10",
+          "System.Security.Cryptography.Xml": "5.0.0"
+        }
+      },
+      "System.Runtime.Caching": {
+        "type": "Transitive",
+        "resolved": "8.0.0",
+        "contentHash": "4TmlmvGp4kzZomm7J2HJn6IIx0UUrQyhBDyb5O1XiunZlQImXW+B8b7W/sTPcXhSf9rp5NR5aDtQllwbB5elOQ==",
+        "dependencies": {
+          "System.Configuration.ConfigurationManager": "8.0.0"
+        }
+      },
+      "System.Security.Cryptography.Pkcs": {
+        "type": "Transitive",
+        "resolved": "11.0.0",
+        "contentHash": "G8mTjSWrwaPJ2bJRbKuI4ZqdKUYcANK0KtNH3s8/va3nXiF/Pk/yhv2R17rv5PBKJO5+ZXDyhTnZXh0W9v0J8w=="
+      },
+      "System.Security.Cryptography.ProtectedData": {
+        "type": "Transitive",
+        "resolved": "8.0.0",
+        "contentHash": "+TUFINV2q2ifyXauQXRwy4CiBhqvDEDZeVJU7qfxya4aRYOKzVBpN+4acx25VcPB9ywUN6C0n8drWl110PhZEg=="
+      },
+      "System.Security.Cryptography.Xml": {
+        "type": "Transitive",
+        "resolved": "6.0.1",
+        "contentHash": "5e5bI28T0x73AwTsbuFP4qSRzthmU2C0Gqgg3AZ3KTxmSyA+Uhk31puA3srdaeWaacVnHhLdJywCzqOiEpbO/w==",
+        "dependencies": {
+          "System.Security.Cryptography.Pkcs": "6.0.1"
+        }
+      },
+      "System.Security.Permissions": {
+        "type": "Transitive",
+        "resolved": "6.0.0",
+        "contentHash": "T/uuc7AklkDoxmcJ7LGkyX1CcSviZuLCa4jg3PekfJ7SU0niF0IVTXwUiNVP9DSpzou2PpxJ+eNY2IfDM90ZCg==",
+        "dependencies": {
+          "System.Windows.Extensions": "6.0.0"
+        }
+      },
+      "System.ServiceModel.Primitives": {
+        "type": "Transitive",
+        "resolved": "4.10.0",
+        "contentHash": "BtrvvpgU2HolcC0tUf1g+n4Fk5kLhfbIBgRibcGe7TDHXcy6zTfkyXxR88rl2tO4KEPLkJXxWf/HW/LJmsI0Ew==",
+        "dependencies": {
+          "System.Private.ServiceModel": "4.10.0"
+        }
+      },
+      "System.Windows.Extensions": {
+        "type": "Transitive",
+        "resolved": "6.0.0",
+        "contentHash": "IXoJOXIqc39AIe+CIR7koBtRGMiCt/LPM3lI+PELtDIy9XdyeSrwXFdWV9dzJ2Awl0paLWUaknLxFQ5HpHZUog==",
+        "dependencies": {
+          "System.Drawing.Common": "6.0.0"
+        }
+      },
+      "System.Xml.XPath.XmlDocument": {
+        "type": "Transitive",
+        "resolved": "4.3.0",
+        "contentHash": "A/uxsWi/Ifzkmd4ArTLISMbfFs6XpRPsXZonrIqyTY70xi8t+mDtvSM5Os0RqyRDobjMBwIDHDL4NOIbkDwf7A=="
+      },
+      "TfsUrlParser": {
+        "type": "Transitive",
+        "resolved": "1.5.0",
+        "contentHash": "tirXtR8maG+zsPHMNMIOu07ixymf6NC6N5Y3aU+wNxHAV0kzcBSQ8sz5Q5bvmoTTnsQmepbgfrxR0/S8VruonA=="
+      },
+      "YamlDotNet": {
+        "type": "Transitive",
+        "resolved": "18.1.0",
+        "contentHash": "5K+9KFg2TdTl7VXv88Qzi/0lqK6JFoNP3lRuImPYGRV7K/QYklDyTrj4+A+KAki1JsQi6qKY+hDyY7d6WRqjrw=="
+      }
+    }
+  }
+}

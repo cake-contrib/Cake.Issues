@@ -64,7 +64,7 @@ On OSX/Linux run:
 
 ## Release
 
-See [Cake.Recipe documentation] how to create a new release of this addin.
+See the [release guide] for how to release the addins.
 
 [GitFlow]: (https://nvie.com/posts/a-successful-git-branching-model/)
-[Cake.Recipe documentation]: https://cake-contrib.github.io/Cake.Recipe/docs/usage/creating-release
+[release guide]: https://cakeissues.net/latest/documentation/contributing/how-to-release/

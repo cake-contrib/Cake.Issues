@@ -52,8 +52,8 @@ safe-outputs:
       - azure-pipelines.yml
       - build.ps1
       - build.sh
+      - build/**
       - codecov.yml
-      - recipe.cake
       - nuspec/**/*.nuspec
       - nuspec/**/*.targets
       - docs/.markdownlint.json

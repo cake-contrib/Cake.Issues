@@ -4,8 +4,8 @@ description: Instructions how to release individual Cake Issues addins.
 ---
 
 All Cake Issues addins are released together with the same version.
-Releases are created from release branches following the [Git Flow] branching model,
-using the [Cake.Recipe release process].
+Releases are created from release branches following the [Git Flow] branching model.
+The Cake Frosting CI build publishes the packages and attaches them to the tagged GitHub release.
 
 The steps to create a release are automated using [agent skills] available in the
 `.agents/skills` directory of the repository, which can be used with GitHub Copilot or any
@@ -77,7 +77,6 @@ Publishing the release creates the tag for the release, which triggers a build p
 NuGet packages and closing the milestone.
 
 [Git Flow]: https://nvie.com/posts/a-successful-git-branching-model/
-[Cake.Recipe release process]: https://cake-contrib.github.io/Cake.Recipe/docs/usage/creating-release
 [agent skills]: https://docs.github.com/copilot/concepts/agents/about-agent-skills
 [cake-contrib/Cake.Issues]: https://github.com/cake-contrib/Cake.Issues
 [GitHub CLI]: https://cli.github.com/
