@@ -3,8 +3,8 @@ title: How Cake Issues Works
 description: Overview about the architecture of Cake Issues.
 ---
 
-The Cake Issues addins are built in a modular architecture, allowing to easily
-enhance it for supporting additional analyzers, linters, report formats and pull request systems.
+The Cake Issues addins use a modular architecture that can be extended to support additional
+analyzers, linters, report formats, build servers, and pull request systems.
 
 ![](./assets/overview.drawio)
 
@@ -18,8 +18,8 @@ which cover a wide range of [linters and tools].
 
 The issues are read into [IIssue](https://cakebuild.net/api/Cake.Issues/IIssue/) objects
 which then can be passed to [Cake.Issues.Reporting addin](#create-issue-reports),
-[Cake.Issues.PullRequests addin](#write-issues-to-pull-requests-and-build-servers) or further
-processed in the build script.
+reported to [pull requests or build servers](#write-issues-to-pull-requests-and-build-servers),
+or further processed in the build script.
 
 The use of [issue provider] addins, which contain the parsing logic for individual tool output formats,
 and the use of [IIssue](https://cakebuild.net/api/Cake.Issues/IIssue/) as common data structure,
@@ -35,16 +35,11 @@ Support for different report formats is provided through [report format] addins.
 
 ## Write issues to pull requests and build servers
 
-The `Cake.Issues.PullRequests` addin provides aliases for reporting issues
-which are read or have been created using the [Cake.Issues addin](#read-and-create-issues)
-as comments to pull requests or builds.
+The `Cake.Issues.PullRequests` core addin reports issues as pull request comments through
+[pull request system] addins. See [Pull Request Integration] for details.
 
-Support for different pull request systems is provided through [pull request system] addins,
-for build server through [build server] addins.
-
-!!! tip
-    See [Pull Request Integration] for details how integration with build servers and
-    pull request systems works.
+The `Cake.Issues.BuildServer` core addin reports issues to the current build through
+[build server] addins. See [Build Server Integration] for details.
 
 [issue provider]: ../issue-providers/index.md
 [linters and tools]: ../supported-tools.md
@@ -52,3 +47,4 @@ for build server through [build server] addins.
 [pull request system]: ../pull-request-systems/index.md
 [build server]: ../build-servers/index.md
 [Pull Request Integration]: pull-request-integration.md
+[Build Server Integration]: build-server-integration.md

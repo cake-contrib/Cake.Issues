@@ -1,21 +1,22 @@
 ---
 title: Pull Request System Integration
-description: Overview about integration with build server and pull request systems.
+description: How Cake Issues filters and posts issues to pull request systems.
 ---
 
-This page documents how integration with build server and pull request systems work.
+This page documents how the `Cake.Issues.PullRequests` addin reports issues to pull requests.
+To report issues to a build instead, see [Build Server Integration].
 
 <!-- markdownlint-disable MD046 -->
 !!! note
     In most cases the integration will just work as expected.
     Using Cake Issues does not require an in-depth understanding of these concepts.
-    For some advanced scenarios it can be useful to have an deeper understand how the
-    pipeline to report issues to build servers and pull requests work.
+    For advanced scenarios, it can help to understand how the pull request reporting pipeline
+    works.
 
     Most of the default behavior can be customized through [IReportIssuesToPullRequestSettings].
 <!-- markdownlint-restore -->
 
-The pipeline for integration with build servers and pull request systems looks like this:
+The pipeline for integration with pull request systems looks like this:
 
 ``` mermaid
 graph LR
@@ -41,7 +42,7 @@ graph LR
 
 * [Filter issues](#filter-issues)
 
-    Issue filtering allows to reduce the set of issues reported to a build server or pull request system.
+    Issue filtering reduces the set of issues reported to the pull request system.
 
 * [Check commit id](#check-commit-id)
 
@@ -50,8 +51,7 @@ graph LR
 
 * [Post discussion threads](#post-discussion-threads)
 
-    Post discussion threads will post the issues in the pipeline, which have not been filtered out,
-    to the build server or pull request.
+    This step posts the remaining issues to the pull request.
 
 ## Handle existing discussion threads
 
@@ -116,8 +116,8 @@ The `Reopen existing comments` step will reopen threads if they fulfill the foll
 
 ## Filter issues
 
-Issue filtering allows to reduce the set of issues reported to a build server or pull request system
-through settings on [IReportIssuesToPullRequestSettings].
+Settings on [IReportIssuesToPullRequestSettings] control which issues are reported to the
+pull request system.
 
 The overall filtering process looks like this:
 
@@ -500,14 +500,14 @@ ID passed to [IReportIssuesToPullRequestSettings.CommitId].
 
 ## Post discussion threads
 
-This step will post the issues in the pipeline which have not been filtered out, to the build server
-or pull request.
+This step posts the issues that have not been filtered out to the pull request.
 
 ## Troubleshooting
 
-The build server and pull request system integration writes extensive log entries when running with
-`Diagnostic` verbosity.
+The pull request system integration writes extensive log entries when running with `Diagnostic`
+verbosity.
 
+[Build Server Integration]: build-server-integration.md
 [IReportIssuesToPullRequestSettings]: https://cakebuild.net/api/Cake.Issues.PullRequests/IReportIssuesToPullRequestSettings
 [IReportIssuesToPullRequestSettings.CommentSource property]: https://cakebuild.net/api/Cake.Issues.PullRequests/IReportIssuesToPullRequestSettings/71BCD0B8
 [IReportIssuesToPullRequestSettings.IssueFilters property]: https://cakebuild.net/api/Cake.Issues.PullRequests/IReportIssuesToPullRequestSettings/48CB35E4
