@@ -171,6 +171,7 @@ nav:
       - How Cake Issues Works:
         - documentation/how-cake-issues-works/index.md
         - Pull Request Integration: documentation/how-cake-issues-works/pull-request-integration.md
+        - Build Server Integration: documentation/how-cake-issues-works/build-server-integration.md
       - Features: documentation/features.md
     - User Guide:
       - Usage:

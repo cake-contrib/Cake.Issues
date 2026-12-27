@@ -3,8 +3,8 @@ title: Build Servers
 description: Documentation of the different build server implementations.
 ---
 
-Build server addins implement integration with specific CI servers and allow the
-Cake Issues addin to write found issues and issues to the build run.
+Build server addins let `Cake.Issues.BuildServer` report issues to a specific CI server's build run.
+See [Build Server Integration] for how the core addin filters and posts issues.
 
 <!-- markdownlint-disable-next-line MD033 -->
 <div class="grid cards" markdown>
@@ -16,6 +16,7 @@ Cake Issues addin to write found issues and issues to the build run.
 
 [AppVeyor]: appveyor/index.md
 [GitHub Actions]: github-actions/index.md
+[Build Server Integration]: ../how-cake-issues-works/build-server-integration.md
 
 !!! tip
     See [How to implement support for build server] for instruction on how to implement support for
