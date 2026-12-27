@@ -10,6 +10,7 @@ is implemented in the [Cake.Issues.Tap addin](https://cakebuild.net/extensions/c
 <div class="grid cards" markdown>
 
 * :material-creation-outline: [Features](features.md)
+* :material-test-tube: [Examples](examples.md)
 * :material-api: [API](https://cakebuild.net/extensions/cake-issues-tap)
 
 </div>
