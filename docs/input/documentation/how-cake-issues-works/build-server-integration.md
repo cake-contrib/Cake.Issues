@@ -9,24 +9,32 @@ issues as part of the call. A [build server addin] determines how the issues are
 Unlike [pull request integration], this pipeline reports issues to the current build rather
 than managing pull request discussion threads.
 
+<!-- markdownlint-disable MD046 -->
+!!! note
+    In most cases the integration will just work as expected.
+    Using Cake Issues does not require an in-depth understanding of these concepts.
+    For advanced scenarios, the pipeline below shows how to control which issues are posted.
+<!-- markdownlint-restore -->
+
 The reporting pipeline looks like this:
 
 ``` mermaid
 graph LR
-  initialize["Initialize build server"]
-  limitPerProvider["Apply per-provider limit"]
-  limitTotal["Apply global limit"]
-  customFilters["Apply custom filters"]
-  post["Post issues to the build"]
+  filterIssues["`Filter
+  issues`"]
+  postIssues["`Post issues
+  to the build`"]
 
-  initialize --> limitPerProvider --> limitTotal --> customFilters --> post
+  filterIssues --> postIssues;
 ```
 
-## Initialize the build server
+* [Filter issues](#filter-issues)
 
-The selected build server addin is initialized with the reporting settings before any issues
-are filtered or posted. If initialization returns `false`, Cake Issues logs a warning and
-returns the reported issues without posting any of them.
+    Applies issue limits and custom filters.
+
+* [Post issues to the build](#post-issues-to-the-build)
+
+    Publishes the remaining issues through the selected build server addin.
 
 ## Filter issues
 
@@ -34,19 +42,45 @@ Use [ReportIssuesToBuildServerSettings] when passing issues directly, or
 [ReportIssuesToBuildServerFromIssueProviderSettings] when passing issue providers. Both use the
 same filtering settings.
 
-### Limit the number of issues
+The overall filtering process looks like this:
 
-| Setting | Scope | Default |
-| --- | --- | --- |
-| `MaxIssuesToPostForEachIssueProvider` | Maximum number of issues for each provider type. | `100` |
-| `MaxIssuesToPost` | Maximum number of issues across all providers in this call. | `null` (no limit) |
+``` mermaid
+graph LR
+  limitPerProvider["`Apply per-provider
+  issue limit`"]
+  limitTotal["`Apply global
+  issue limit`"]
+  customFilters["`Apply custom filters`"]
 
-Set either limit to `null` to disable it. The pipeline applies the per-provider limit first,
-then applies the global limit to the remaining issues. The core pipeline does not apply overrides
-from `ProviderIssueLimits`.
+  limitPerProvider --> limitTotal;
+  limitTotal --> customFilters;
+```
+
+* [Apply per-provider issue limit](#apply-per-provider-issue-limit)
+
+    Limits how many issues each provider type can report.
+
+* [Apply global issue limit](#apply-global-issue-limit)
+
+    Limits how many issues are reported across all providers.
+
+* [Apply custom filters](#apply-custom-filters)
+
+    Runs any additional filters defined in the reporting settings.
 
 When applying a limit, Cake Issues keeps higher-priority issues first. At the same priority,
 issues related to a file come before issues without a file and are ordered by relative file path.
+
+### Apply per-provider issue limit
+
+`MaxIssuesToPostForEachIssueProvider` caps the number of issues for each provider type.
+It defaults to `100`; set it to `null` to disable the limit. The core pipeline does not apply
+overrides from `ProviderIssueLimits`.
+
+### Apply global issue limit
+
+`MaxIssuesToPost` caps the total number of issues left after the per-provider limit. It defaults
+to `null`, which means there is no global limit.
 
 For example, with 120 MSBuild issues and 60 SARIF issues, the default per-provider limit keeps
 100 MSBuild issues and all 60 SARIF issues. Setting `MaxIssuesToPost` to `75` then keeps the
@@ -74,8 +108,7 @@ The alias returns a [BuildServerIssueResult] with two collections:
 
 Run Cake with `--verbosity=diagnostic` to see the configured limits and the number of custom
 filters. The log also shows how many issues were filtered and how many were passed to the build
-server. If nothing was posted, look for an initialization warning and compare `ReportedIssues`
-with `PostedIssues`.
+server. Compare `ReportedIssues` with `PostedIssues` to see which issues were passed on for posting.
 
 [Cake.Issues.BuildServer]: https://cakebuild.net/extensions/cake-issues-buildserver/
 [issue providers]: ../issue-providers/index.md
