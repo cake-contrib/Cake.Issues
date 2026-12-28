@@ -1,6 +1,6 @@
 ---
-title: Read TAP issues
-description: Example for reading issues from Test Anything Protocol files.
+title: Examples
+description: Examples for using the Cake.Issues.Tap addin.
 icon: material/test-tube
 ---
 
@@ -101,6 +101,7 @@ reads a TAP file, and writes the number of issues to the console:
 === "Cake Frosting"
 
     ```csharp title="Program.cs"
+    using Cake.Common.Diagnostics;
     using Cake.Core;
     using Cake.Core.IO;
     using Cake.Frosting;
